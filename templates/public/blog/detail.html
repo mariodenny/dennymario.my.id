@@ -1,0 +1,71 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<article>
+  <header class="band-dark section-pad-sm">
+    <div class="container reading-col">
+      <div class="meta-line">
+        <a href="{{ url_for('public.blog_list') }}" style="text-decoration: none;">← Notes</a>
+        <span>·</span>
+        <span>{{ post.published_at | editorial_date }}</span>
+        <span>·</span>
+        <span>{{ reading_time }} min read</span>
+        {% if post.category %}
+        <span>·</span>
+        <a href="{{ url_for('public.blog_list', category=post.category.slug) }}" style="text-decoration: none;">{{ post.category.name }}</a>
+        {% endif %}
+      </div>
+
+      <h1 class="display-md" style="margin-bottom: 14px;">{{ post.title }}</h1>
+      {% if post.excerpt %}
+      <p style="color: var(--muted-dark); font-size: 17px;">{{ post.excerpt }}</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="band-light section-pad-sm">
+    <div class="container reading-col">
+      {% if post.cover_image %}
+      <figure style="margin-bottom: 32px; border: 1px solid var(--border-gray); border-radius: var(--radius); overflow: hidden;">
+        <img src="{{ url_for('static', filename=post.cover_image) }}" alt="{{ post.title }}" style="width: 100%; display: block;">
+      </figure>
+      {% endif %}
+
+      <div class="prose">
+        {{ post.content | safe }}
+      </div>
+
+      {% if post.tags %}
+      <div class="pill-group" style="margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border-gray);">
+        {% for tag in post.tags %}
+        <a href="{{ url_for('public.blog_list', tag=tag.slug) }}" class="tech-tag">#{{ tag.name }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</article>
+
+{% if related_posts %}
+<section class="band-alt section-pad-sm">
+  <div class="container">
+    <span class="meta-line meta-line-light" style="margin-bottom: 12px;">Related Articles</span>
+    <div class="notes-list">
+      {% for item in related_posts %}
+      {% set rel = item.post %}
+      <a href="{{ url_for('public.blog_detail', slug=rel.slug) }}" class="note-row">
+        <span class="note-date">{{ rel.published_at | editorial_date }}</span>
+        <div>
+          <h3>{{ rel.title }}</h3>
+          {% if rel.excerpt %}
+          <p class="note-excerpt">{{ rel.excerpt }}</p>
+          {% endif %}
+        </div>
+        <span class="note-meta">{{ item.reading_time }} min read</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

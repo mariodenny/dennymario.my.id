@@ -1,0 +1,129 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="metrics-grid">
+  <div class="metric-card">
+    <span class="metric-label">Active Visitors</span>
+    <span class="metric-value">{{ analytics.active_visitors }}</span>
+    <span class="metric-meta"><span class="live-dot"></span> Last 5 minutes</span>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Unique Visitors (30d)</span>
+    <span class="metric-value">{{ analytics.total_unique_visitors }}</span>
+    <span class="metric-meta">{{ analytics.visitors_today }} today</span>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Page Views (30d)</span>
+    <span class="metric-value">{{ analytics.total_page_views }}</span>
+    <span class="metric-meta">Avg session {{ analytics.avg_duration_formatted }}</span>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Projects</span>
+    <span class="metric-value">{{ total_projects }}</span>
+    <span class="metric-meta">{{ published_projects }} published</span>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Blog Posts</span>
+    <span class="metric-value">{{ total_posts }}</span>
+    <span class="metric-meta">{{ published_posts }} published · {{ draft_posts }} draft</span>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Media Assets</span>
+    <span class="metric-value">{{ total_media }}</span>
+    <span class="metric-meta">Local filesystem</span>
+  </div>
+</div>
+
+<div class="two-col-grid">
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">Quick Actions</h2>
+        <p class="panel-subtitle">Manage portfolio content and inspect live traffic.</p>
+      </div>
+    </div>
+    <div class="btn-group">
+      <a href="{{ url_for('admin_blog.create') }}" class="btn btn-primary">Write Blog Post</a>
+      <a href="{{ url_for('admin_projects.create') }}" class="btn btn-secondary">New Project</a>
+      <a href="{{ url_for('admin_profile.index') }}" class="btn btn-secondary">Edit Profile &amp; Hero</a>
+      <a href="{{ url_for('admin_media.index') }}" class="btn btn-secondary">Upload Media</a>
+      <a href="{{ url_for('admin_analytics.live') }}" class="btn btn-secondary">Live Visitors</a>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">Top Visited Pages (30d)</h2>
+        <p class="panel-subtitle">Real first-party traffic from SQLite.</p>
+      </div>
+      <a href="{{ url_for('admin_analytics.overview') }}" class="btn btn-secondary btn-sm">Full Report</a>
+    </div>
+
+    {% if analytics.top_pages %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Path</th>
+            <th style="text-align: right;">Views</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for path, views in analytics.top_pages[:5] %}
+          <tr>
+            <td class="mono">{{ path }}</td>
+            <td class="mono" style="text-align: right;">{{ views }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">No public page views recorded yet.</div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Recent Blog Posts</h2>
+      <p class="panel-subtitle">Latest drafts, published articles, and archived entries.</p>
+    </div>
+    <a href="{{ url_for('admin_blog.index') }}" class="btn btn-secondary btn-sm">All Posts</a>
+  </div>
+
+  {% if recent_posts %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Updated (WIB)</th>
+          <th style="text-align: right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for post in recent_posts %}
+        <tr>
+          <td>
+            <strong>{{ post.title }}</strong>
+            <div class="mono" style="font-size: 12px; color: var(--muted-light);">/blog/{{ post.slug }}</div>
+          </td>
+          <td><span class="badge badge-{{ post.status }}">{{ post.status }}</span></td>
+          <td class="mono" style="font-size: 12.5px;">{{ post.updated_at | jakarta_time }}</td>
+          <td style="text-align: right;">
+            <a href="{{ url_for('admin_blog.edit', post_id=post.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">No blog posts yet. Create your first note to get started.</div>
+  {% endif %}
+</section>
+{% endblock %}

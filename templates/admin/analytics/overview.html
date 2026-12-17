@@ -1,0 +1,150 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Traffic Overview</h2>
+      <p class="panel-subtitle">First-party, cookie-light anonymous analytics (admin &amp; bot traffic excluded).</p>
+    </div>
+    <div class="btn-group">
+      {% for key, label in [('today', 'Today'), ('7d', 'Last 7d'), ('30d', 'Last 30d'), ('90d', 'Last 90d'), ('all', 'All Time')] %}
+      <a href="{{ url_for('admin_analytics.overview', range=key) }}" class="btn btn-sm {% if metrics.range_key == key %}btn-primary{% else %}btn-secondary{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <span class="metric-label">Unique Visitors</span>
+      <span class="metric-value">{{ metrics.total_unique_visitors }}</span>
+      <span class="metric-meta">Selected range</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Page Views</span>
+      <span class="metric-value">{{ metrics.total_page_views }}</span>
+      <span class="metric-meta">Selected range</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Active Now</span>
+      <span class="metric-value">{{ metrics.active_visitors }}</span>
+      <span class="metric-meta"><span class="live-dot"></span> Last 5 min</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Avg Session Duration</span>
+      <span class="metric-value">{{ metrics.avg_duration_formatted }}</span>
+      <span class="metric-meta">First to last activity</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Today / Week / Month</span>
+      <span class="metric-value" style="font-size: 20px;">{{ metrics.visitors_today }} / {{ metrics.visitors_week }} / {{ metrics.visitors_month }}</span>
+      <span class="metric-meta">Unique visitors</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">New vs Returning</span>
+      <span class="metric-value" style="font-size: 20px;">{{ metrics.new_visitors }} / {{ metrics.returning_visitors }}</span>
+      <span class="metric-meta">Session cohorts</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Daily Page Views (Asia/Jakarta)</h2>
+      <p class="panel-subtitle">Up to 14 most recent active days from SQLite records.</p>
+    </div>
+  </div>
+
+  {% if metrics.chart_series %}
+  <div class="bar-chart" aria-label="Daily page views chart">
+    {% for item in metrics.chart_series %}
+    <div class="bar-col" title="{{ item.date }}: {{ item.views }} views">
+      <span class="bar-val">{{ item.views }}</span>
+      <div class="bar-fill" style="height: {{ [item.percent, 6] | max }}%;"></div>
+      <span class="bar-label">{{ item.label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">No page view data recorded for this period yet.</div>
+  {% endif %}
+</section>
+
+<div class="two-col-grid">
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Most Visited Pages</h2>
+    </div>
+    {% if metrics.top_pages %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Path</th>
+            <th style="text-align: right;">Views</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for path, views in metrics.top_pages %}
+          <tr>
+            <td class="mono">{{ path }}</td>
+            <td class="mono" style="text-align: right;">{{ views }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">No visited pages recorded.</div>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2 class="panel-title">Traffic Sources &amp; Devices</h2>
+    </div>
+
+    <h3 class="metric-label" style="margin-bottom: 10px;">Device Breakdown</h3>
+    {% if metrics.device_breakdown %}
+      {% for item in metrics.device_breakdown %}
+      <div class="progress-row">
+        <div class="progress-meta">
+          <span style="text-transform: capitalize;">{{ item.device }}</span>
+          <span class="mono">{{ item.count }} ({{ item.percent }}%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: {{ item.percent }}%;"></div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="panel-subtitle" style="margin-bottom: 16px;">No device records yet.</p>
+    {% endif %}
+
+    <h3 class="metric-label" style="margin: 20px 0 10px;">Top Referrers</h3>
+    {% if metrics.traffic_sources %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th style="text-align: right;">Sessions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for source, visits in metrics.traffic_sources %}
+          <tr>
+            <td class="mono">{{ source }}</td>
+            <td class="mono" style="text-align: right;">{{ visits }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="panel-subtitle">No referrer data yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

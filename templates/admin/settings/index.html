@@ -1,0 +1,113 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<form method="post" action="{{ url_for('admin_settings.index') }}" enctype="multipart/form-data" class="panel form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="action" value="save_settings">
+
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Website &amp; SEO Settings</h2>
+      <p class="panel-subtitle">Controls global branding, canonical URLs, favicon, footer text, and default SEO tags.</p>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Settings</button>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <label for="website_name">Website Name *</label>
+      <input id="website_name" name="website_name" type="text" value="{{ setting.website_name }}" required>
+    </div>
+    <div class="field">
+      <label for="website_url">Website URL *</label>
+      <input id="website_url" name="website_url" type="url" value="{{ setting.website_url }}" required placeholder="https://dennymario.my.id">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="website_description">Website Description</label>
+    <textarea id="website_description" name="website_description" rows="2">{{ setting.website_description }}</textarea>
+  </div>
+
+  <div class="field">
+    <label for="default_seo_title">Default SEO Title *</label>
+    <input id="default_seo_title" name="default_seo_title" type="text" value="{{ setting.default_seo_title }}" required>
+  </div>
+
+  <div class="field">
+    <label for="default_seo_description">Default SEO Description</label>
+    <textarea id="default_seo_description" name="default_seo_description" rows="2">{{ setting.default_seo_description }}</textarea>
+  </div>
+
+  <div class="field">
+    <label for="footer_text">Footer Text</label>
+    <input id="footer_text" name="footer_text" type="text" value="{{ setting.footer_text }}">
+  </div>
+
+  <div class="field">
+    <label for="favicon">Favicon Image (PNG/JPG/WEBP)</label>
+    <input id="favicon" name="favicon" type="file" accept=".jpg,.jpeg,.png,.webp" data-preview-target="favicon-preview">
+    <div class="img-preview-box" style="max-width: 96px;" {% if not setting.favicon_path %}hidden{% endif %}>
+      <img id="favicon-preview" src="{% if setting.favicon_path %}{{ url_for('static', filename=setting.favicon_path) }}{% endif %}" alt="Favicon preview">
+    </div>
+    {% if setting.favicon_path %}
+    <label class="checkbox-row" style="margin-top: 6px;">
+      <input type="checkbox" name="remove_favicon" value="1">
+      <span>Remove current favicon</span>
+    </label>
+    {% endif %}
+  </div>
+</form>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Social Media Links</h2>
+      <p class="panel-subtitle">Shared across public footer and contact page.</p>
+    </div>
+  </div>
+
+  <form method="post" action="{{ url_for('admin_settings.index') }}" class="filter-bar">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="add_social">
+    <input type="text" name="platform" placeholder="Platform (e.g. LinkedIn)" required>
+    <input type="url" name="url" placeholder="https://linkedin.com/in/..." required style="min-width: 260px;">
+    <input type="number" name="display_order" value="{{ social_links | length + 1 }}" style="width: 90px;">
+    <button type="submit" class="btn btn-primary">Add Social Link</button>
+  </form>
+
+  {% if social_links %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>URL</th>
+          <th>Order</th>
+          <th style="text-align: right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for link in social_links %}
+        <tr>
+          <td><strong>{{ link.platform }}</strong></td>
+          <td class="mono"><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.url }}</a></td>
+          <td class="mono">{{ link.display_order }}</td>
+          <td style="text-align: right;">
+            <form method="post" action="{{ url_for('admin_settings.index') }}" data-confirm="Remove social link '{{ link.platform }}'?">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="action" value="delete_social">
+              <input type="hidden" name="link_id" value="{{ link.id }}">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">No social media links configured yet.</div>
+  {% endif %}
+</section>
+{% endblock %}

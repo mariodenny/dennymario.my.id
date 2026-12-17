@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Hero — Admin CMS · dennymario.my.id</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-dark': '#171717',
+        'secondary-dark': '#292929',
+        'medium-gray': '#777777',
+        'light-gray': '#D9D9D9',
+        'border-gray': '#E5E5E5',
+        'off-white': '#F5F5F5',
+        'pure-white': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#292929',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F5F5F5',
+        'light-surface-container': '#F5F5F5',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#5E5E5E',
+        'light-outline': '#D9D9D9',
+        'light-outline-subtle': '#E5E5E5',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#171717',
+        'dark-secondary': '#292929',
+        'dark-on-secondary': '#F5F5F5',
+        'dark-surface': '#171717',
+        'dark-surface-alt': '#292929',
+        'dark-surface-container': '#292929',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#ADABAA',
+        'dark-outline': '#292929',
+        'dark-outline-subtle': '#474746',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-alt text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar (#171717) -->
+    <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0 min-h-[1024px] bg-primary-dark text-dark-on-surface border-r border-dark-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-dark-outline flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="headline-sm" class="font-display text-headline-sm text-dark-on-surface">denny.</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-muted px-1.5 py-0.5 border border-dark-outline-subtle rounded-sm">CMS</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Overview</span>
+          </a>
+          <a href="#profile-hero" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-secondary-dark text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile &amp; Hero</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-md">Projects</span>
+          </a>
+          <a href="#blog-posts" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+            <span data-design-text-token="label-md">Blog Posts</span>
+          </a>
+          <a href="#media" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-md">Media Library</span>
+          </a>
+          <div class="flex flex-col gap-gutter-xs pt-1">
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md">Analytics</span>
+            </a>
+            <div class="flex flex-col gap-gutter-xs pl-9">
+              <a href="#analytics-overview" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Traffic Overview</span>
+              </a>
+              <a href="#live-visitors" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Live Visitors</span>
+              </a>
+              <a href="#visit-history" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Visit History</span>
+              </a>
+            </div>
+          </div>
+          <a href="#categories" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-md">Categories &amp; Tags</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Site Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-dark-outline flex flex-col gap-gutter-xs">
+        <a href="#view-website" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-md">View Website</span>
+        </a>
+        <button type="button" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-16 py-gutter-sm bg-light-surface border-b border-light-outline-subtle px-page-margin lg:px-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Profile &amp; Hero</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="cancel-hero-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-md py-2 bg-light-surface text-light-on-surface border border-light-outline-subtle rounded font-label text-label-md hover:bg-light-surface-alt transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Cancel</span>
+          </button>
+          <button id="save-hero-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-md py-2 bg-light-primary text-light-on-primary rounded font-label text-label-md hover:bg-light-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Save Changes</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Save Toast Banner -->
+      <div id="save-toast" hidden class="bg-primary-dark text-dark-on-surface px-page-margin lg:px-gutter-xl py-2.5 flex items-center justify-between border-b border-dark-outline">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Homepage hero and profile changes published to dennymario.my.id.</span>
+        <button id="dismiss-toast" type="button" aria-label="Dismiss notification" class="text-dark-on-surface-muted hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <main class="flex-1 p-page-margin lg:p-gutter-xl grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start max-w-7xl w-full">
+        <!-- Left: Editable Form -->
+        <form id="hero-editor-form" class="xl:col-span-6 bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="pb-gutter-md border-b border-light-outline-subtle">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Identity &amp; Hero Copy</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-balance">Changes reflect immediately in the live preview panel.</p>
+          </div>
+
+          <!-- Profile Photo Upload Preview -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md pb-gutter-md border-b border-light-outline-subtle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDb-aQkX45bDLGo4G8I3wL75HodaO20y85mHpngnJYz-G1ye7-EOhaTptdErCxWVJaJECSPbBzXm6-0fZmZCRMN6QWNR5WM5Gi1wkhhdT2GyHoXV9nQ0YhtIB1SBnUYU2ys4x77r-q6SxC3wKCNRjh7mwMYzu0xNkA3l5tt_ljFS0hNcCCEuEi6QPEuFg14CtjH7hORWDBOnNgsYiCiZug2LtJ8u9nc-QknOgXjywrfyI5lyVisiBFY" alt="Current profile portrait" class="w-20 h-24 object-cover rounded border border-light-outline-subtle shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Profile Photo</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">denny_portrait.jpg · 900×1200</span>
+              <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                <button type="button" class="px-3 py-1.5 bg-light-surface border border-light-outline-subtle rounded font-label text-label-sm text-light-on-surface hover:bg-light-surface-alt">
+                  Replace Photo
+                </button>
+                <button type="button" class="px-3 py-1.5 text-error font-label text-label-sm hover:underline">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+              <input id="input-fullname" type="text" value="Denny Mario" class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Professional title</span>
+              <input id="input-title" type="text" value="Software Engineer &amp; Educator" class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Short introduction</span>
+            <input id="input-intro" type="text" value="Software Engineer, Educator, and Maker." class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Hero description</span>
+            <textarea id="input-desc" rows="3" class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">I build things with code and curiosity. Exploring software, embedded systems, and practical technology.</textarea>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Hero CTA text</span>
+              <input id="input-cta" type="text" value="Explore My Work" class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">CTA destination</span>
+              <input id="input-cta-dest" type="text" value="#works" class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-mono text-mono-md text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Location &amp; availability text</span>
+            <input id="input-location" type="text" value="JAKARTA, ID · AVAILABLE FOR SELECTED COLLABORATIONS" class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <div class="pt-gutter-md border-t border-light-outline-subtle grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">GitHub URL</span>
+              <input type="url" value="https://github.com/dennymario" class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">LinkedIn URL</span>
+              <input type="url" value="https://linkedin.com/in/dennymario" class="w-full px-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-mono text-mono-sm text-light-on-surface focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+          </div>
+        </form>
+
+        <!-- Right: Live Public Hero Preview -->
+        <section aria-labelledby="live-preview-heading" class="xl:col-span-6 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="live-preview-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Live Public Website Preview</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted px-2 py-0.5 bg-light-surface border border-light-outline-subtle rounded-sm">dennymario.my.id/</span>
+          </div>
+
+          <div class="bg-dark-surface text-dark-on-surface border border-dark-outline rounded overflow-hidden">
+            <!-- Mini Public Nav -->
+            <div class="px-gutter-lg h-12 border-b border-dark-outline flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-display text-label-lg text-dark-on-surface">denny.</span>
+              <div class="flex items-center gap-gutter-md font-label text-label-sm text-dark-on-surface-muted">
+                <span class="text-dark-on-surface">Home</span>
+                <span>Works</span>
+                <span>About</span>
+                <span>Notes</span>
+                <span>Contact</span>
+              </div>
+            </div>
+
+            <!-- Live Hero Preview Content -->
+            <div class="p-gutter-xl grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
+              <div class="sm:col-span-8 flex flex-col gap-gutter-md">
+                <span id="preview-location" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-muted">JAKARTA, ID · AVAILABLE FOR SELECTED COLLABORATIONS</span>
+                <h3 id="preview-fullname" data-design-text-token="headline-lg" class="font-display text-headline-lg text-dark-on-surface text-balance">Denny Mario</h3>
+                <p id="preview-intro" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Software Engineer, Educator, and Maker.</p>
+                <p id="preview-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-muted text-pretty">I build things with code and curiosity. Exploring software, embedded systems, and practical technology.</p>
+                <div class="pt-gutter-xs">
+                  <a href="#works" id="preview-cta" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 bg-dark-primary text-dark-on-primary rounded font-label text-label-md">
+                    Explore My Work
+                  </a>
+                </div>
+              </div>
+              <div class="sm:col-span-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDb-aQkX45bDLGo4G8I3wL75HodaO20y85mHpngnJYz-G1ye7-EOhaTptdErCxWVJaJECSPbBzXm6-0fZmZCRMN6QWNR5WM5Gi1wkhhdT2GyHoXV9nQ0YhtIB1SBnUYU2ys4x77r-q6SxC3wKCNRjh7mwMYzu0xNkA3l5tt_ljFS0hNcCCEuEi6QPEuFg14CtjH7hORWDBOnNgsYiCiZug2LtJ8u9nc-QknOgXjywrfyI5lyVisiBFY" alt="Preview portrait" class="w-full aspect-[3/4] object-cover rounded-sm border border-dark-outline-subtle">
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const bindLive = (inputId, previewId) => {
+      const input = document.getElementById(inputId);
+      const target = document.getElementById(previewId);
+      if (input && target) {
+        input.addEventListener('input', () => {
+          target.textContent = input.value;
+        });
+      }
+    };
+    bindLive('input-fullname', 'preview-fullname');
+    bindLive('input-intro', 'preview-intro');
+    bindLive('input-desc', 'preview-desc');
+    bindLive('input-cta', 'preview-cta');
+    bindLive('input-location', 'preview-location');
+
+    const saveBtn = document.getElementById('save-hero-btn');
+    const toast = document.getElementById('save-toast');
+    const dismiss = document.getElementById('dismiss-toast');
+    if (saveBtn && toast) {
+      saveBtn.addEventListener('click', () => toast.removeAttribute('hidden'));
+    }
+    if (dismiss && toast) {
+      dismiss.addEventListener('click', () => toast.setAttribute('hidden', ''));
+    }
+  </script>
+
+
+</body></html>

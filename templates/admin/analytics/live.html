@@ -1,0 +1,61 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div id="live-visitors-root" data-endpoint="{{ url_for('admin_analytics.live_data') }}" class="form-stack">
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <span class="metric-label">Currently Active Visitors</span>
+      <span id="live-active-count" class="metric-value">{{ live_data.active_count }}</span>
+      <span class="metric-meta"><span class="live-dot"></span> Activity within last {{ live_data.window_minutes }} minutes</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Last Refreshed (Asia/Jakarta)</span>
+      <span id="live-updated-at" class="metric-value" style="font-size: 22px;">{{ live_data.updated_at_wib }}</span>
+      <span class="metric-meta">Auto-refreshes every 15 seconds</span>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">Anonymous Active Sessions</h2>
+        <p class="panel-subtitle">No IP addresses or personal identifiers are stored or exposed.</p>
+      </div>
+      <a href="{{ url_for('admin_analytics.live') }}" class="btn btn-secondary btn-sm">Refresh Now</a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Anonymous ID</th>
+            <th>Current Page</th>
+            <th>Device / Browser</th>
+            <th>Country</th>
+            <th>Last Activity (WIB)</th>
+          </tr>
+        </thead>
+        <tbody id="live-visitors-tbody">
+          {% if live_data.visitors %}
+            {% for v in live_data.visitors %}
+            <tr>
+              <td class="mono">{{ v.anonymous_id }}</td>
+              <td class="mono">{{ v.current_path }}</td>
+              <td>{{ v.device_type }} / {{ v.browser }}</td>
+              <td>{{ v.country }}</td>
+              <td class="mono">{{ v.last_seen_wib }}</td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" style="text-align: center; color: var(--muted-light); padding: 24px;">
+                No active visitors in the last {{ live_data.window_minutes }} minutes.
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

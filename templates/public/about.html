@@ -1,0 +1,60 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<section class="band-dark section-pad-sm">
+  <div class="container">
+    <span class="meta-line">About</span>
+    <h1 class="display-lg">{{ profile.full_name }}</h1>
+    <p class="hero-subtitle" style="margin-bottom: 0;">{{ profile.professional_title }}</p>
+  </div>
+</section>
+
+<section class="band-light section-pad">
+  <div class="container hero-grid" style="align-items: start;">
+    <div class="reading-col">
+      <span class="meta-line meta-line-light">Personal Introduction</span>
+      <p style="font-size: 18px; margin-bottom: 24px;">{{ profile.short_bio }}</p>
+
+      <h2 class="headline-md" style="margin: 28px 0 12px;">Professional Background</h2>
+      <div class="prose">{{ profile.about_content | safe }}</div>
+
+      {% if profile.teaching_experience %}
+      <h2 class="headline-md" style="margin: 32px 0 12px;">Teaching Experience</h2>
+      <p style="color: var(--muted-light);">{{ profile.teaching_experience }}</p>
+      {% endif %}
+
+      {% if interests %}
+      <h2 class="headline-md" style="margin: 32px 0 12px;">Technical Interests</h2>
+      <div class="pill-group">
+        {% for item in interests %}
+        <span class="tech-tag">{{ item }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if skills %}
+      <h2 class="headline-md" style="margin: 32px 0 12px;">Skills &amp; Technologies</h2>
+      <div class="pill-group">
+        {% for skill in skills %}
+        <span class="tech-tag">{{ skill }}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <div>
+      <figure class="portrait-frame" style="border-color: var(--border-gray); background-color: var(--off-white);">
+        {% if profile.profile_image %}
+        <img src="{{ url_for('static', filename=profile.profile_image) }}" alt="{{ profile.full_name }}">
+        {% else %}
+        <div class="portrait-placeholder" style="color: var(--muted-light);">{{ profile.full_name }}</div>
+        {% endif %}
+      </figure>
+      <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--muted-light);">
+        <span class="mono">{{ profile.location }}</span>
+        <span>{{ profile.availability_text }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

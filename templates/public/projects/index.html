@@ -1,0 +1,77 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<section class="band-dark section-pad-sm">
+  <div class="container">
+    <span class="meta-line">Portfolio Archive</span>
+    <h1 class="display-md" style="margin-bottom: 10px;">Projects</h1>
+    <p style="color: var(--muted-dark); max-width: 56ch;">Selected software platforms, tools, and embedded engineering works.</p>
+  </div>
+</section>
+
+<section class="band-alt section-pad-sm">
+  <div class="container">
+    <div class="filter-strip">
+      <span class="mono" style="font-size: 13px; color: var(--muted-light);">{{ pagination.total }} published project(s)</span>
+      <form method="get" action="{{ url_for('public.projects_list') }}" class="search-inline">
+        <input type="search" name="q" value="{{ search }}" placeholder="Search projects or stack...">
+        <button type="submit" class="btn btn-light-primary">Search</button>
+        {% if search %}
+        <a href="{{ url_for('public.projects_list') }}" class="btn btn-light-secondary">Clear</a>
+        {% endif %}
+      </form>
+    </div>
+
+    {% if projects %}
+    <div class="cards-grid">
+      {% for project in projects %}
+      <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="project-card">
+        <div class="project-cover">
+          {% if project.cover_image %}
+          <img src="{{ url_for('static', filename=project.cover_image) }}" alt="{{ project.title }}">
+          {% else %}
+          <span class="cover-fallback">{{ project.slug }}</span>
+          {% endif %}
+        </div>
+        <div class="project-card-body">
+          <div>
+            <div class="project-title-row">
+              <h3>{{ project.title }}</h3>
+              {% if project.project_year %}
+              <span class="project-year">{{ project.project_year }}</span>
+              {% endif %}
+            </div>
+            <p class="project-excerpt">{{ project.short_description }}</p>
+          </div>
+          {% set techs = project.technologies | tech_list %}
+          {% if techs %}
+          <div class="tech-tags">
+            {% for tech in techs %}
+            <span class="tech-tag">{{ tech }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    {% if pagination.pages > 1 %}
+    <div class="pagination-bar">
+      <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+      <div class="cta-row">
+        {% if pagination.has_prev %}
+        <a href="{{ url_for('public.projects_list', page=pagination.prev_num, q=search) }}" class="btn btn-light-secondary">← Previous</a>
+        {% endif %}
+        {% if pagination.has_next %}
+        <a href="{{ url_for('public.projects_list', page=pagination.next_num, q=search) }}" class="btn btn-light-secondary">Next →</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="empty-box">No published projects match your query.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

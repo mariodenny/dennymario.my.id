@@ -1,0 +1,212 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<!-- 1. Dark Hero Section -->
+<section class="band-dark section-pad">
+  <div class="container hero-grid">
+    <div>
+      <div class="meta-line">
+        <span>{{ profile.location }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ profile.availability_text }}</span>
+      </div>
+
+      <h1 class="display-lg">{{ profile.full_name }}</h1>
+      <p class="hero-subtitle">{{ profile.professional_title }}</p>
+      <p class="hero-bio">{{ profile.short_bio }}</p>
+
+      <div class="cta-row">
+        <a href="{{ profile.hero_cta_url or url_for('public.projects_list') }}" class="btn btn-dark-primary">
+          {{ profile.hero_cta_text }}
+        </a>
+        <a href="{{ url_for('public.about') }}" class="btn btn-dark-secondary">Read Bio</a>
+      </div>
+    </div>
+
+    <div>
+      <figure class="portrait-frame">
+        {% if profile.profile_image %}
+        <img src="{{ url_for('static', filename=profile.profile_image) }}" alt="Portrait of {{ profile.full_name }}">
+        {% elif profile.hero_image %}
+        <img src="{{ url_for('static', filename=profile.hero_image) }}" alt="{{ profile.full_name }}">
+        {% else %}
+        <div class="portrait-placeholder">
+          {{ profile.full_name }}<br>
+          <span style="opacity: 0.7;">{{ profile.location }}</span>
+        </div>
+        {% endif %}
+      </figure>
+      <div class="portrait-caption">
+        <span>{{ site_settings.website_url | replace('https://', '') | replace('http://', '') }}</span>
+        <span>PORTFOLIO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Profile Introduction -->
+{% if profile.hero_description %}
+<section class="band-light section-pad-sm">
+  <div class="container two-col" style="align-items: baseline;">
+    <div>
+      <span class="meta-line meta-line-light" style="margin-bottom: 8px;">Introduction</span>
+      <h2 class="headline-md">Craft, clarity, and systems built to endure.</h2>
+    </div>
+    <p style="color: var(--muted-light); font-size: 16px;">{{ profile.hero_description }}</p>
+  </div>
+</section>
+{% endif %}
+
+<!-- 3. Selected Projects -->
+<section id="works" class="band-alt section-pad">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="meta-line meta-line-light" style="margin-bottom: 8px;">Selected Works</span>
+        <h2 class="display-md">Systems, Hardware &amp; Craft</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px;">
+        <p class="section-desc">A focused archive of production software, connected devices, and independent technical experiments.</p>
+        <a href="{{ url_for('public.projects_list') }}" class="btn btn-light-secondary">View All Projects →</a>
+      </div>
+    </div>
+
+    {% if projects %}
+    <div class="cards-grid">
+      {% for project in projects %}
+      <a href="{{ url_for('public.project_detail', slug=project.slug) }}" class="project-card">
+        <div class="project-cover">
+          {% if project.cover_image %}
+          <img src="{{ url_for('static', filename=project.cover_image) }}" alt="{{ project.title }}">
+          {% else %}
+          <span class="cover-fallback">{{ project.slug }}</span>
+          {% endif %}
+        </div>
+        <div class="project-card-body">
+          <div>
+            <div class="project-title-row">
+              <h3>{{ project.title }}</h3>
+              {% if project.project_year %}
+              <span class="project-year">{{ project.project_year }}</span>
+              {% endif %}
+            </div>
+            <p class="project-excerpt">{{ project.short_description }}</p>
+          </div>
+          {% set techs = project.technologies | tech_list %}
+          {% if techs %}
+          <div class="tech-tags">
+            {% for tech in techs[:4] %}
+            <span class="tech-tag">{{ tech }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-box">Published projects will appear here once added in the CMS.</div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 4. About / Engineering Background -->
+<section id="about" class="band-light section-pad">
+  <div class="container two-col">
+    <div>
+      <span class="meta-line meta-line-light" style="margin-bottom: 8px;">Background</span>
+      <h2 class="display-md" style="margin-bottom: 18px;">Engineering &amp; Teaching</h2>
+      <div class="prose" style="font-size: 15.5px; color: var(--muted-light);">
+        {{ profile.about_content | safe }}
+      </div>
+      <div style="margin-top: 20px;">
+        <a href="{{ url_for('public.about') }}" class="btn btn-light-secondary">More About Me →</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      {% if profile.teaching_experience %}
+      <div style="padding: 24px; background: var(--off-white); border: 1px solid var(--border-gray); border-radius: var(--radius);">
+        <span class="meta-line meta-line-light" style="margin-bottom: 8px;">Education</span>
+        <p style="color: var(--muted-light); font-size: 14.5px;">{{ profile.teaching_experience }}</p>
+      </div>
+      {% endif %}
+
+      {% if skills %}
+      <div>
+        <span class="meta-line meta-line-light" style="margin-bottom: 10px;">Core Stack</span>
+        <div class="pill-group">
+          {% for skill in skills %}
+          <span class="tech-tag">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Recent Blog Posts -->
+<section id="notes" class="band-alt section-pad">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="meta-line meta-line-light" style="margin-bottom: 8px;">Writing</span>
+        <h2 class="display-md">Recent Notes</h2>
+      </div>
+      <a href="{{ url_for('public.blog_list') }}" class="btn btn-light-secondary">Browse All Notes →</a>
+    </div>
+
+    {% if recent_posts %}
+    <div class="notes-list">
+      {% for item in recent_posts %}
+      {% set post = item.post %}
+      <a href="{{ url_for('public.blog_detail', slug=post.slug) }}" class="note-row">
+        <span class="note-date">{{ post.published_at | editorial_date }}</span>
+        <div>
+          <h3>{{ post.title }}</h3>
+          {% if post.excerpt %}
+          <p class="note-excerpt">{{ post.excerpt }}</p>
+          {% endif %}
+        </div>
+        <span class="note-meta">
+          {% if post.category %}{{ post.category.name }} · {% endif %}{{ item.reading_time }} min read
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-box">Published essays and technical notes will appear here.</div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 6. Contact Section -->
+<section id="contact" class="band-light section-pad">
+  <div class="container two-col" style="align-items: center;">
+    <div>
+      <span class="meta-line meta-line-light" style="margin-bottom: 8px;">Get in Touch</span>
+      <h2 class="display-md" style="margin-bottom: 12px;">Let's build something thoughtful.</h2>
+      <p style="color: var(--muted-light); max-width: 48ch;">
+        Open for technical advisory, selected software architecture collaborations, and workshops.
+      </p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      {% if profile.contact_email %}
+      <a href="mailto:{{ profile.contact_email }}" class="btn btn-light-primary" style="align-self: flex-start;">
+        {{ profile.contact_email }}
+      </a>
+      {% endif %}
+
+      {% if social_links %}
+      <div class="pill-group">
+        {% for link in social_links %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener" class="tech-tag">{{ link.platform }} ↗</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Blog Posts</h2>
+      <p class="panel-subtitle">Write, draft, publish, and archive technical essays and notes.</p>
+    </div>
+    <div class="btn-group">
+      <a href="{{ url_for('admin_blog.taxonomies') }}" class="btn btn-secondary">Categories &amp; Tags</a>
+      <a href="{{ url_for('admin_blog.create') }}" class="btn btn-primary">New Post</a>
+    </div>
+  </div>
+
+  <form method="get" action="{{ url_for('admin_blog.index') }}" class="filter-bar">
+    <input type="search" name="q" value="{{ search }}" placeholder="Search title, slug, excerpt...">
+    <select name="status">
+      <option value="all" {% if status == 'all' %}selected{% endif %}>All Status</option>
+      <option value="published" {% if status == 'published' %}selected{% endif %}>Published</option>
+      <option value="draft" {% if status == 'draft' %}selected{% endif %}>Draft</option>
+      <option value="archived" {% if status == 'archived' %}selected{% endif %}>Archived</option>
+    </select>
+    <select name="category_id">
+      <option value="">All Categories</option>
+      {% for cat in categories %}
+      <option value="{{ cat.id }}" {% if category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+    {% if search or status != 'all' or category_id %}
+    <a href="{{ url_for('admin_blog.index') }}" class="btn btn-secondary">Reset</a>
+    {% endif %}
+  </form>
+
+  {% if posts %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Published (WIB)</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for post in posts %}
+        <tr>
+          <td>
+            <strong>{{ post.title }}</strong>
+            {% if post.is_featured %}<span class="badge" style="margin-left: 6px;">Featured</span>{% endif %}
+            <div class="mono" style="font-size: 12px; color: var(--muted-light);">/blog/{{ post.slug }}</div>
+          </td>
+          <td>{{ post.category.name if post.category else '—' }}</td>
+          <td><span class="badge badge-{{ post.status }}">{{ post.status }}</span></td>
+          <td class="mono" style="font-size: 12.5px;">{{ post.published_at | jakarta_time }}</td>
+          <td style="text-align: right;">
+            <div class="btn-group" style="justify-content: flex-end;">
+              <a href="{{ url_for('admin_blog.preview', post_id=post.id) }}" class="btn btn-secondary btn-sm">Preview</a>
+              <a href="{{ url_for('admin_blog.edit', post_id=post.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+
+              {% if post.status != 'published' %}
+              <form method="post" action="{{ url_for('admin_blog.change_status', post_id=post.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="status" value="published">
+                <button type="submit" class="btn btn-secondary btn-sm">Publish</button>
+              </form>
+              {% else %}
+              <form method="post" action="{{ url_for('admin_blog.change_status', post_id=post.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="status" value="draft">
+                <button type="submit" class="btn btn-secondary btn-sm">Unpublish</button>
+              </form>
+              {% endif %}
+
+              {% if post.status != 'archived' %}
+              <form method="post" action="{{ url_for('admin_blog.change_status', post_id=post.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="status" value="archived">
+                <button type="submit" class="btn btn-secondary btn-sm">Archive</button>
+              </form>
+              {% endif %}
+
+              <form method="post" action="{{ url_for('admin_blog.delete', post_id=post.id) }}" data-confirm="Delete post '{{ post.title }}' permanently?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if pagination.pages > 1 %}
+  <div class="pagination">
+    <span>Page {{ pagination.page }} of {{ pagination.pages }} ({{ pagination.total }} posts)</span>
+    <div class="btn-group">
+      {% if pagination.has_prev %}
+      <a href="{{ url_for('admin_blog.index', page=pagination.prev_num, q=search, status=status, category_id=category_id) }}" class="btn btn-secondary btn-sm">Previous</a>
+      {% endif %}
+      {% if pagination.has_next %}
+      <a href="{{ url_for('admin_blog.index', page=pagination.next_num, q=search, status=status, category_id=category_id) }}" class="btn btn-secondary btn-sm">Next</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="empty-state">No blog posts found. Start writing with <strong>New Post</strong>.</div>
+  {% endif %}
+</section>
+{% endblock %}

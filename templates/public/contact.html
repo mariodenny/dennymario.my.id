@@ -1,0 +1,43 @@
+{% extends "public/base.html" %}
+
+{% block content %}
+<section class="band-dark section-pad-sm">
+  <div class="container">
+    <span class="meta-line">Contact</span>
+    <h1 class="display-md" style="margin-bottom: 10px;">Start a Conversation</h1>
+    <p style="color: var(--muted-dark); max-width: 56ch;">{{ profile.availability_text }} · {{ profile.location }}</p>
+  </div>
+</section>
+
+<section class="band-light section-pad">
+  <div class="container two-col">
+    <div>
+      <span class="meta-line meta-line-light" style="margin-bottom: 8px;">Direct Email</span>
+      <h2 class="headline-md" style="margin-bottom: 12px;">Reach out directly</h2>
+      <p style="color: var(--muted-light); margin-bottom: 20px; max-width: 46ch;">
+        For engineering consulting, teaching invitations, or technical discussions, email is the most reliable way to reach me.
+      </p>
+      {% if profile.contact_email %}
+      <a href="mailto:{{ profile.contact_email }}" class="btn btn-light-primary">{{ profile.contact_email }}</a>
+      {% endif %}
+    </div>
+
+    <div>
+      <span class="meta-line meta-line-light" style="margin-bottom: 8px;">Elsewhere</span>
+      <h2 class="headline-md" style="margin-bottom: 16px;">Social &amp; Code Profiles</h2>
+      {% if social_links %}
+      <div class="notes-list">
+        {% for link in social_links %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener" class="note-row" style="grid-template-columns: 1fr auto; padding: 14px 0;">
+          <strong>{{ link.platform }}</strong>
+          <span class="mono" style="font-size: 13px; color: var(--muted-light);">{{ link.url }} ↗</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p style="color: var(--muted-light);">Social links can be configured in the CMS under Profile &amp; Hero or Site Settings.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

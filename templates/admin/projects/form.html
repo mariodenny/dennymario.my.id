@@ -1,0 +1,113 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="editor-grid">
+    <section class="panel form-stack">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">{{ 'Edit Project' if project else 'Create Project' }}</h2>
+          <p class="panel-subtitle">Provide clear technical context, stack details, and links.</p>
+        </div>
+        <a href="{{ url_for('admin_projects.index') }}" class="btn btn-secondary btn-sm">Back to Projects</a>
+      </div>
+
+      <div class="field">
+        <label for="title">Title *</label>
+        <input id="title" name="title" type="text" data-slug-source value="{{ form_data.get('title') if form_data else (project.title if project else '') }}" required>
+      </div>
+
+      <div class="field">
+        <label for="slug">Slug</label>
+        <input id="slug" name="slug" type="text" data-slug-target class="mono" value="{{ form_data.get('slug') if form_data else (project.slug if project else '') }}" placeholder="auto-generated-from-title">
+        <span class="field-hint">Auto-generated from title if left blank. Must be unique.</span>
+      </div>
+
+      <div class="field">
+        <label for="short_description">Short Description *</label>
+        <textarea id="short_description" name="short_description" rows="3" required>{{ form_data.get('short_description') if form_data else (project.short_description if project else '') }}</textarea>
+      </div>
+
+      <div class="field">
+        <label for="rich-editor-input">Full Description</label>
+        <div id="editor-toolbar" class="editor-toolbar">
+          <button type="button" data-cmd="formatBlock" data-val="p">P</button>
+          <button type="button" data-cmd="formatBlock" data-val="h2">H2</button>
+          <button type="button" data-cmd="formatBlock" data-val="h3">H3</button>
+          <button type="button" data-cmd="bold"><strong>B</strong></button>
+          <button type="button" data-cmd="italic"><em>I</em></button>
+          <button type="button" data-cmd="insertUnorderedList">UL</button>
+          <button type="button" data-cmd="insertOrderedList">OL</button>
+          <button type="button" data-cmd="formatBlock" data-val="blockquote">Quote</button>
+          <button type="button" data-cmd="codeBlock">Code</button>
+          <button type="button" data-cmd="createLink">Link</button>
+          <button type="button" data-cmd="insertImage">Image</button>
+        </div>
+        <div id="rich-editor-surface" class="rich-editor-surface" contenteditable="true"></div>
+        <textarea id="rich-editor-input" name="content" hidden>{{ form_data.get('content') if form_data else (project.content if project else '') }}</textarea>
+        <input id="editor-inline-image-input" type="file" accept=".jpg,.jpeg,.png,.webp" data-folder="projects" hidden>
+      </div>
+    </section>
+
+    <aside class="form-stack">
+      <section class="panel form-stack">
+        <h3 class="panel-title">Publication &amp; Metadata</h3>
+
+        <div class="field">
+          <label for="technologies">Technology Stack (comma-separated)</label>
+          <input id="technologies" name="technologies" type="text" value="{{ form_data.get('technologies') if form_data else (project.technologies if project else '') }}" placeholder="Python, Flask, SQLite">
+        </div>
+
+        <div class="field">
+          <label for="project_year">Project Year</label>
+          <input id="project_year" name="project_year" type="number" min="1990" max="2100" value="{{ form_data.get('project_year') if form_data else (project.project_year if project and project.project_year else '') }}" placeholder="2026">
+        </div>
+
+        <div class="field">
+          <label for="project_url">External Project URL</label>
+          <input id="project_url" name="project_url" type="url" value="{{ form_data.get('project_url') if form_data else (project.project_url if project and project.project_url else '') }}" placeholder="https://example.com">
+        </div>
+
+        <div class="field">
+          <label for="github_url">GitHub URL</label>
+          <input id="github_url" name="github_url" type="url" value="{{ form_data.get('github_url') if form_data else (project.github_url if project and project.github_url else '') }}" placeholder="https://github.com/user/repo">
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" name="is_featured" value="1" {% if (form_data and form_data.get('is_featured') == '1') or (not form_data and project and project.is_featured) %}checked{% endif %}>
+          <span>Featured on homepage</span>
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" name="is_published" value="1" {% if (form_data and form_data.get('is_published') == '1') or (not form_data and project and project.is_published) %}checked{% endif %}>
+          <span>Published (visible publicly)</span>
+        </label>
+
+        <div class="btn-group" style="padding-top: 8px;">
+          <button type="submit" class="btn btn-primary">{{ 'Save Project' if project else 'Create Project' }}</button>
+          <a href="{{ url_for('admin_projects.index') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+      </section>
+
+      <section class="panel form-stack">
+        <h3 class="panel-title">Cover Image</h3>
+        <div class="field">
+          <label for="cover_image">Upload Cover (JPG/PNG/WEBP)</label>
+          <input id="cover_image" name="cover_image" type="file" accept=".jpg,.jpeg,.png,.webp" data-preview-target="project-cover-preview">
+          <div class="img-preview-box" {% if not project or not project.cover_image %}hidden{% endif %}>
+            <img id="project-cover-preview" src="{% if project and project.cover_image %}{{ url_for('static', filename=project.cover_image) }}{% endif %}" alt="Cover preview">
+          </div>
+          {% if project and project.cover_image %}
+          <label class="checkbox-row" style="margin-top: 6px;">
+            <input type="checkbox" name="remove_cover" value="1">
+            <span>Remove cover image</span>
+          </label>
+          {% endif %}
+        </div>
+      </section>
+    </aside>
+  </div>
+</form>
+{% endblock %}

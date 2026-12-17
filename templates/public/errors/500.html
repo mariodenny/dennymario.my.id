@@ -1,0 +1,11 @@
+{% extends "public/base.html" %}
+{% block content %}
+<section class="band-light section-pad">
+  <div class="container reading-col">
+    <span class="meta-line meta-line-light">500 · Server Error</span>
+    <h1 class="display-md" style="margin-bottom: 12px;">Something went wrong</h1>
+    <p style="color: var(--muted-light); margin-bottom: 24px;">An unexpected internal error occurred. Please try again shortly.</p>
+    <a href="{{ url_for('public.home') }}" class="btn btn-light-primary">Return Home</a>
+  </div>
+</section>
+{% endblock %}

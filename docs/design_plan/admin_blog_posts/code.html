@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Posts — Admin CMS · dennymario.my.id</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-dark': '#171717',
+        'secondary-dark': '#292929',
+        'medium-gray': '#777777',
+        'light-gray': '#D9D9D9',
+        'border-gray': '#E5E5E5',
+        'off-white': '#F5F5F5',
+        'pure-white': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#292929',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F5F5F5',
+        'light-surface-container': '#F5F5F5',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#5E5E5E',
+        'light-outline': '#D9D9D9',
+        'light-outline-subtle': '#E5E5E5',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#171717',
+        'dark-secondary': '#292929',
+        'dark-on-secondary': '#F5F5F5',
+        'dark-surface': '#171717',
+        'dark-surface-alt': '#292929',
+        'dark-surface-container': '#292929',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#ADABAA',
+        'dark-outline': '#292929',
+        'dark-outline-subtle': '#474746',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-alt text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar (#171717) -->
+    <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0 min-h-[1024px] bg-primary-dark text-dark-on-surface border-r border-dark-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-dark-outline flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="headline-sm" class="font-display text-headline-sm text-dark-on-surface">denny.</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-muted px-1.5 py-0.5 border border-dark-outline-subtle rounded-sm">CMS</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Overview</span>
+          </a>
+          <a href="#profile-hero" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile &amp; Hero</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-md">Projects</span>
+          </a>
+          <a href="#blog-posts" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-secondary-dark text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+            <span data-design-text-token="label-md">Blog Posts</span>
+          </a>
+          <a href="#media" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-md">Media Library</span>
+          </a>
+          <div class="flex flex-col gap-gutter-xs pt-1">
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md">Analytics</span>
+            </a>
+            <div class="flex flex-col gap-gutter-xs pl-9">
+              <a href="#analytics-overview" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Traffic Overview</span>
+              </a>
+              <a href="#live-visitors" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Live Visitors</span>
+              </a>
+              <a href="#visit-history" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Visit History</span>
+              </a>
+            </div>
+          </div>
+          <a href="#categories" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-md">Categories &amp; Tags</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Site Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-dark-outline flex flex-col gap-gutter-xs">
+        <a href="#view-website" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-md">View Website</span>
+        </a>
+        <button type="button" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-16 py-gutter-sm bg-light-surface border-b border-light-outline-subtle px-page-margin lg:px-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="admin-drawer-toggle" type="button" aria-label="Open admin navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-light-outline-subtle rounded text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Blog Posts</h1>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 bg-light-primary text-light-on-primary rounded font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">New Post</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-page-margin lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full">
+        <!-- Search & Status Filters -->
+        <div class="bg-light-surface border border-light-outline-subtle rounded p-gutter-md flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="relative flex items-center w-full md:max-w-sm">
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="post-search" type="search" placeholder="Search posts by title or category..." aria-label="Search blog posts" class="w-full pl-9 pr-3 py-2 bg-light-surface border border-light-outline-subtle rounded font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-muted focus:outline-none focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div role="tablist" aria-label="Filter by status" class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" data-status-filter="all" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All (24)</button>
+            <button type="button" data-status-filter="published" class="px-3 py-1.5 rounded bg-light-surface text-light-on-surface-muted border border-light-outline-subtle hover:text-light-on-surface font-label text-label-sm">Published (21)</button>
+            <button type="button" data-status-filter="draft" class="px-3 py-1.5 rounded bg-light-surface text-light-on-surface-muted border border-light-outline-subtle hover:text-light-on-surface font-label text-label-sm">Draft (2)</button>
+            <button type="button" data-status-filter="archived" class="px-3 py-1.5 rounded bg-light-surface text-light-on-surface-muted border border-light-outline-subtle hover:text-light-on-surface font-label text-label-sm">Archived (1)</button>
+          </div>
+        </div>
+
+        <!-- Posts Table -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto bg-light-surface border border-light-outline-subtle rounded">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-subtle bg-light-surface-alt">
+                <th scope="col" class="px-gutter-md py-3">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Post</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Category</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Published</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Last Updated</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Status</span>
+                </th>
+                <th scope="col" class="px-gutter-md py-3 text-right">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Actions</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="posts-tbody" class="divide-y divide-light-outline-subtle">
+              <tr data-status="published" class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                <td class="px-gutter-md py-3">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqcXvEg_Tun41-I8A1AxPxOapkhCacO7dMj5h1nk4q162Ky3H2k8mRJUDoz0sJmLquwm7-bugPATfbvnhxap04ZVhuls9YNQajB_0xJ8ijYJB7irU8p-fLls-WbNTT_NlFV6oFzDsbNkW14khNS-sDpOZCdJud4rlhtfw0sRy1xr15yMhORNK2tRe4fKtW0QKZBea10q4fqDcRsFoLygqFh8F_ZiNK3ihQA4AQj_PEBD6InAzWbc5gxQ" alt="Smart Pot thumbnail" class="w-12 h-9 object-cover rounded-sm border border-light-outline-subtle shrink-0">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Designing Resilient Telemetry for ESP32 Nodes</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">/notes/resilient-esp32-telemetry</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Embedded Systems</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-12-12</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-12-14</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-mono text-mono-sm">Published</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="font-label text-label-sm text-light-on-surface hover:underline">Edit</button>
+                    <button type="button" data-delete-post="Designing Resilient Telemetry for ESP32 Nodes" class="font-label text-label-sm text-error hover:underline">Delete</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="published" class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                <td class="px-gutter-md py-3">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0jCESCTkmkAhNrCgL_WibNKR8YPxiuY0KjiQjloZ1b1yXUOg3pKh99X-LQdiAOhONEZdAvSJvhle7yJmNW_Jd23N7CycMQuu67mWIyhYrG_1Ijcz5Sb5XMDOUk4XBGc7JObyho2VWDJiIxJ0N4LYOZwadVCTsVVYwFxUCLl27WqWQBddBut6idwQi9eKp4Z2ElXg3Dj1bI7QqNsh8O06nWwjJhvm7rPBohcMeWNa0BtfSArjsSQ" alt="Harco thumbnail" class="w-12 h-9 object-cover rounded-sm border border-light-outline-subtle shrink-0">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Billing State Machines for Regional ISPs</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">/notes/isp-billing-state-machines</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Architecture</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-11-18</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-11-20</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-mono text-mono-sm">Published</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="font-label text-label-sm text-light-on-surface hover:underline">Edit</button>
+                    <button type="button" data-delete-post="Billing State Machines for Regional ISPs" class="font-label text-label-sm text-error hover:underline">Delete</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="draft" class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                <td class="px-gutter-md py-3">
+                  <div class="flex items-center gap-gutter-md">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHXVukYvomaijK8mC8mqdomKTYSDW213SdatO0ngo8omAS6_qjPc6NGyx4Yrkx0fNy6FRe9RraZcVQstqQZlxwEWSNvFSpe3XyYp1TfyUFyyD8LyYqiXFx1QHaiM2S58oAqU2wLewIpYGu_gQJSPENQ3PbKFSUzaviy6S9M-B-2VOcpj7T58omCVFVB8BxsY3j57q7rySbkR8K7XrYAsA7JXw1SxPpXShfa7kWu8srqmC9FXh-VoThkkx6L_s" alt="Workbench thumbnail" class="w-12 h-9 object-cover rounded-sm border border-light-outline-subtle shrink-0">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Teaching Systems Thinking Through Microcontrollers</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">/notes/teaching-systems-microcontrollers</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Education</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">—</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-12-10</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-mono text-mono-sm">Draft</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="font-label text-label-sm text-light-on-surface hover:underline">Edit</button>
+                    <button type="button" data-delete-post="Teaching Systems Thinking Through Microcontrollers" class="font-label text-label-sm text-error hover:underline">Delete</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-status="archived" class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                <td class="px-gutter-md py-3">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-9 rounded-sm border border-light-outline-subtle bg-light-surface-alt flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-title-md text-light-on-surface-muted" aria-hidden="true">article</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Migrating Legacy Home Lab Scripts to Systemd</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">/notes/homelab-systemd-migration</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Linux</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2024-05-11</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2025-01-03</span>
+                </td>
+                <td class="px-gutter-md py-3">
+                  <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-alt text-light-on-surface-muted border border-light-outline-subtle font-mono text-mono-sm">Archived</span>
+                </td>
+                <td class="px-gutter-md py-3 text-right">
+                  <div class="inline-flex items-center gap-gutter-sm">
+                    <button type="button" class="font-label text-label-sm text-light-on-surface hover:underline">Edit</button>
+                    <button type="button" data-delete-post="Migrating Legacy Home Lab Scripts to Systemd" class="font-label text-label-sm text-error hover:underline">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Dialog -->
+  <div id="delete-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title" class="fixed inset-0 z-50 bg-primary-dark/60 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface border border-light-outline-subtle rounded max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="delete-dialog-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Delete blog post?</h2>
+      <p id="delete-dialog-body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted">This action permanently removes the post and its URL slug from dennymario.my.id.</p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button id="cancel-delete" type="button" class="px-gutter-md py-2 bg-light-surface border border-light-outline-subtle rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-alt">Cancel</button>
+        <button id="confirm-delete" type="button" class="px-gutter-md py-2 bg-error text-on-error rounded font-label text-label-md hover:opacity-90">Delete Post</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll('[data-status-filter]');
+    const rows = document.querySelectorAll('#posts-tbody tr');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const status = btn.getAttribute('data-status-filter');
+        filterBtns.forEach((b) => {
+          b.className = 'px-3 py-1.5 rounded bg-light-surface text-light-on-surface-muted border border-light-outline-subtle hover:text-light-on-surface font-label text-label-sm';
+        });
+        btn.className = 'px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm';
+        rows.forEach((row) => {
+          if (status === 'all' || row.getAttribute('data-status') === status) {
+            row.removeAttribute('hidden');
+          } else {
+            row.setAttribute('hidden', '');
+          }
+        });
+      });
+    });
+
+    const dialog = document.getElementById('delete-dialog');
+    const dialogBody = document.getElementById('delete-dialog-body');
+    const cancelDelete = document.getElementById('cancel-delete');
+    const confirmDelete = document.getElementById('confirm-delete');
+    document.querySelectorAll('[data-delete-post]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const title = btn.getAttribute('data-delete-post');
+        dialogBody.textContent = `Permanently delete "${title}"? This cannot be undone.`;
+        dialog.removeAttribute('hidden');
+      });
+    });
+    if (cancelDelete) cancelDelete.addEventListener('click', () => dialog.setAttribute('hidden', ''));
+    if (confirmDelete) confirmDelete.addEventListener('click', () => dialog.setAttribute('hidden', ''));
+  </script>
+
+
+</body></html>

@@ -1,0 +1,154 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="editor-grid">
+    <section class="panel form-stack">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">{{ 'Edit Post' if post else 'Compose Post' }}</h2>
+          <p class="panel-subtitle">Editorial writing workspace with HTML sanitization and inline image upload.</p>
+        </div>
+        <div class="btn-group">
+          {% if post %}
+          <a href="{{ url_for('admin_blog.preview', post_id=post.id) }}" class="btn btn-secondary btn-sm">Preview</a>
+          {% endif %}
+          <a href="{{ url_for('admin_blog.index') }}" class="btn btn-secondary btn-sm">All Posts</a>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="title">Title *</label>
+        <input id="title" name="title" type="text" data-slug-source value="{{ form_data.get('title') if form_data else (post.title if post else '') }}" required>
+      </div>
+
+      <div class="field">
+        <label for="slug">Slug</label>
+        <input id="slug" name="slug" type="text" data-slug-target class="mono" value="{{ form_data.get('slug') if form_data else (post.slug if post else '') }}" placeholder="auto-generated-from-title">
+      </div>
+
+      <div class="field">
+        <label for="excerpt">Excerpt</label>
+        <textarea id="excerpt" name="excerpt" rows="2" placeholder="Concise summary for article cards and RSS/SEO...">{{ form_data.get('excerpt') if form_data else (post.excerpt if post else '') }}</textarea>
+      </div>
+
+      <div class="field">
+        <label for="rich-editor-input">Content</label>
+        <div id="editor-toolbar" class="editor-toolbar">
+          <button type="button" data-cmd="formatBlock" data-val="p">P</button>
+          <button type="button" data-cmd="formatBlock" data-val="h1">H1</button>
+          <button type="button" data-cmd="formatBlock" data-val="h2">H2</button>
+          <button type="button" data-cmd="formatBlock" data-val="h3">H3</button>
+          <button type="button" data-cmd="bold"><strong>B</strong></button>
+          <button type="button" data-cmd="italic"><em>I</em></button>
+          <button type="button" data-cmd="insertUnorderedList">UL</button>
+          <button type="button" data-cmd="insertOrderedList">OL</button>
+          <button type="button" data-cmd="formatBlock" data-val="blockquote">Quote</button>
+          <button type="button" data-cmd="codeBlock">Code</button>
+          <button type="button" data-cmd="createLink">Link</button>
+          <button type="button" data-cmd="insertImage">Insert Image</button>
+        </div>
+        <div id="rich-editor-surface" class="rich-editor-surface" contenteditable="true"></div>
+        <textarea id="rich-editor-input" name="content" hidden>{{ form_data.get('content') if form_data else (post.content if post else '') }}</textarea>
+        <input id="editor-inline-image-input" type="file" accept=".jpg,.jpeg,.png,.webp" data-folder="blog" hidden>
+      </div>
+    </section>
+
+    <aside class="form-stack">
+      <section class="panel form-stack">
+        <h3 class="panel-title">Publishing</h3>
+
+        <div class="field">
+          <label for="status">Status</label>
+          {% set current_status = form_data.get('status') if form_data else (post.status if post else 'draft') %}
+          <select id="status" name="status">
+            <option value="draft" {% if current_status == 'draft' %}selected{% endif %}>Draft</option>
+            <option value="published" {% if current_status == 'published' %}selected{% endif %}>Published</option>
+            <option value="archived" {% if current_status == 'archived' %}selected{% endif %}>Archived</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="published_at">Publication Date (Asia/Jakarta)</label>
+          <input id="published_at" name="published_at" type="datetime-local" value="{% if post and post.published_at %}{{ post.published_at | jakarta_time('%Y-%m-%dT%H:%M') }}{% endif %}">
+          <span class="field-hint">Leave blank to use current time upon publishing.</span>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" name="is_featured" value="1" {% if (form_data and form_data.get('is_featured') == '1') or (not form_data and post and post.is_featured) %}checked{% endif %}>
+          <span>Featured Post</span>
+        </label>
+
+        <div class="btn-group">
+          <button type="submit" name="submit_action" value="save_draft" class="btn btn-secondary">Save Draft</button>
+          <button type="submit" name="submit_action" value="publish" class="btn btn-primary">Publish Post</button>
+          <button type="submit" name="submit_action" value="preview" class="btn btn-secondary">Save &amp; Preview</button>
+          {% if post and post.status != 'archived' %}
+          <button type="submit" name="submit_action" value="archive" class="btn btn-secondary">Archive</button>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="panel form-stack">
+        <h3 class="panel-title">Taxonomy</h3>
+
+        <div class="field">
+          <label for="category_id">Category</label>
+          {% set current_cat = (form_data.get('category_id') | int) if form_data and form_data.get('category_id') else (post.category_id if post else None) %}
+          <select id="category_id" name="category_id">
+            <option value="">Uncategorized</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if current_cat == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Tags</label>
+          {% if tags %}
+          <div class="tag-checklist">
+            {% for tag in tags %}
+            <label class="tag-chip">
+              <input type="checkbox" name="tag_ids" value="{{ tag.id }}" {% if tag.id in selected_tag_ids %}checked{% endif %}>
+              <span>{{ tag.name }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          {% endif %}
+          <input type="text" name="new_tags" placeholder="Add new tags (comma-separated)" style="margin-top: 6px;">
+        </div>
+      </section>
+
+      <section class="panel form-stack">
+        <h3 class="panel-title">Cover Image</h3>
+        <div class="field">
+          <input id="cover_image" name="cover_image" type="file" accept=".jpg,.jpeg,.png,.webp" data-preview-target="blog-cover-preview">
+          <div class="img-preview-box" {% if not post or not post.cover_image %}hidden{% endif %}>
+            <img id="blog-cover-preview" src="{% if post and post.cover_image %}{{ url_for('static', filename=post.cover_image) }}{% endif %}" alt="Cover preview">
+          </div>
+          {% if post and post.cover_image %}
+          <label class="checkbox-row" style="margin-top: 6px;">
+            <input type="checkbox" name="remove_cover" value="1">
+            <span>Remove cover image</span>
+          </label>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="panel form-stack">
+        <h3 class="panel-title">SEO Metadata</h3>
+        <div class="field">
+          <label for="seo_title">SEO Title</label>
+          <input id="seo_title" name="seo_title" type="text" value="{{ form_data.get('seo_title') if form_data else (post.seo_title if post and post.seo_title else '') }}">
+        </div>
+        <div class="field">
+          <label for="seo_description">SEO Description</label>
+          <textarea id="seo_description" name="seo_description" rows="2">{{ form_data.get('seo_description') if form_data else (post.seo_description if post and post.seo_description else '') }}</textarea>
+        </div>
+      </section>
+    </aside>
+  </div>
+</form>
+{% endblock %}

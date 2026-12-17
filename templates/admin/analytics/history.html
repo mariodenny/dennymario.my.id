@@ -1,0 +1,81 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Visit History</h2>
+      <p class="panel-subtitle">Chronological anonymous page view log displayed in Asia/Jakarta (WIB) time.</p>
+    </div>
+    <a href="{{ url_for('admin_analytics.export_history_csv', q=search, date_from=date_from, date_to=date_to, path=path_filter, device=device_filter) }}" class="btn btn-primary btn-sm">Export CSV</a>
+  </div>
+
+  <form method="get" action="{{ url_for('admin_analytics.history') }}" class="filter-bar">
+    <input type="search" name="q" value="{{ search }}" placeholder="Search visitor ID, path, referrer...">
+    <input type="date" name="date_from" value="{{ date_from }}" title="From date (WIB)">
+    <input type="date" name="date_to" value="{{ date_to }}" title="To date (WIB)">
+    <select name="path">
+      <option value="">All Pages</option>
+      {% for p in available_paths %}
+      <option value="{{ p }}" {% if path_filter == p %}selected{% endif %}>{{ p }}</option>
+      {% endfor %}
+    </select>
+    <select name="device">
+      <option value="">All Devices</option>
+      <option value="desktop" {% if device_filter == 'desktop' %}selected{% endif %}>Desktop</option>
+      <option value="mobile" {% if device_filter == 'mobile' %}selected{% endif %}>Mobile</option>
+      <option value="tablet" {% if device_filter == 'tablet' %}selected{% endif %}>Tablet</option>
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+    {% if search or date_from or date_to or path_filter or device_filter %}
+    <a href="{{ url_for('admin_analytics.history') }}" class="btn btn-secondary">Reset</a>
+    {% endif %}
+  </form>
+
+  {% if rows %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Timestamp (WIB)</th>
+          <th>Anonymous ID</th>
+          <th>Visited Page</th>
+          <th>Device</th>
+          <th>Country</th>
+          <th>Referrer</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pv in rows %}
+        {% set sess = pv.session %}
+        <tr>
+          <td class="mono" style="font-size: 12.5px;">{{ pv.viewed_at | jakarta_time('%Y-%m-%d %H:%M:%S WIB') }}</td>
+          <td class="mono">{{ sess.anonymous_session_id[:12] }}</td>
+          <td class="mono">{{ pv.path }}</td>
+          <td>{{ sess.device_type }}</td>
+          <td>{{ sess.country or 'Unknown' }}</td>
+          <td class="mono" style="font-size: 12.5px;">{{ sess.referrer or 'Direct' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if pagination.pages > 1 %}
+  <div class="pagination">
+    <span>Page {{ pagination.page }} of {{ pagination.pages }} ({{ pagination.total }} events)</span>
+    <div class="btn-group">
+      {% if pagination.has_prev %}
+      <a href="{{ url_for('admin_analytics.history', page=pagination.prev_num, q=search, date_from=date_from, date_to=date_to, path=path_filter, device=device_filter) }}" class="btn btn-secondary btn-sm">Previous</a>
+      {% endif %}
+      {% if pagination.has_next %}
+      <a href="{{ url_for('admin_analytics.history', page=pagination.next_num, q=search, date_from=date_from, date_to=date_to, path=path_filter, device=device_filter) }}" class="btn btn-secondary btn-sm">Next</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="empty-state">No visit history records match your current filters.</div>
+  {% endif %}
+</section>
+{% endblock %}

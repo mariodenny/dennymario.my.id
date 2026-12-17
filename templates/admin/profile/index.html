@@ -1,0 +1,194 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<form method="post" action="{{ url_for('admin_profile.index') }}" enctype="multipart/form-data" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">Homepage Identity &amp; Hero</h2>
+        <p class="panel-subtitle">Directly updates the public homepage hero, about, and contact sections.</p>
+      </div>
+      <div class="btn-group">
+        <button type="submit" name="action" value="preview" class="btn btn-secondary">Preview Changes</button>
+        <a href="{{ url_for('admin_profile.index') }}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" name="action" value="save_profile" class="btn btn-primary">Save Changes</button>
+      </div>
+    </div>
+
+    <div class="form-stack">
+      <div class="form-row">
+        <div class="field">
+          <label for="full_name">Full Name *</label>
+          <input id="full_name" name="full_name" type="text" value="{{ profile.full_name }}" required>
+        </div>
+        <div class="field">
+          <label for="professional_title">Professional Title *</label>
+          <input id="professional_title" name="professional_title" type="text" value="{{ profile.professional_title }}" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="short_bio">Short Introduction *</label>
+        <textarea id="short_bio" name="short_bio" rows="3" required>{{ profile.short_bio }}</textarea>
+      </div>
+
+      <div class="field">
+        <label for="hero_description">Hero Description</label>
+        <textarea id="hero_description" name="hero_description" rows="3">{{ profile.hero_description }}</textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="location">Location</label>
+          <input id="location" name="location" type="text" value="{{ profile.location }}">
+        </div>
+        <div class="field">
+          <label for="availability_text">Availability Text</label>
+          <input id="availability_text" name="availability_text" type="text" value="{{ profile.availability_text }}">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="hero_cta_text">Hero CTA Label *</label>
+          <input id="hero_cta_text" name="hero_cta_text" type="text" value="{{ profile.hero_cta_text }}" required>
+        </div>
+        <div class="field">
+          <label for="hero_cta_url">Hero CTA Destination</label>
+          <input id="hero_cta_url" name="hero_cta_url" type="text" value="{{ profile.hero_cta_url }}" placeholder="/projects">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="profile_image">Profile Picture (JPG/PNG/WEBP)</label>
+          <input id="profile_image" name="profile_image" type="file" accept=".jpg,.jpeg,.png,.webp" data-preview-target="profile-img-preview">
+          <div class="img-preview-box" {% if not profile.profile_image %}hidden{% endif %}>
+            <img id="profile-img-preview" src="{% if profile.profile_image %}{{ url_for('static', filename=profile.profile_image) }}{% endif %}" alt="Profile image preview">
+          </div>
+          {% if profile.profile_image %}
+          <label class="checkbox-row" style="margin-top: 6px;">
+            <input type="checkbox" name="remove_profile_image" value="1">
+            <span>Delete current profile picture</span>
+          </label>
+          {% endif %}
+        </div>
+
+        <div class="field">
+          <label for="hero_image">Hero Image (Optional)</label>
+          <input id="hero_image" name="hero_image" type="file" accept=".jpg,.jpeg,.png,.webp" data-preview-target="hero-img-preview">
+          <div class="img-preview-box" {% if not profile.hero_image %}hidden{% endif %}>
+            <img id="hero-img-preview" src="{% if profile.hero_image %}{{ url_for('static', filename=profile.hero_image) }}{% endif %}" alt="Hero image preview">
+          </div>
+          {% if profile.hero_image %}
+          <label class="checkbox-row" style="margin-top: 6px;">
+            <input type="checkbox" name="remove_hero_image" value="1">
+            <span>Delete current hero image</span>
+          </label>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">About, Teaching &amp; Contact Details</h2>
+        <p class="panel-subtitle">Displayed across the Homepage About band, /about, and /contact pages.</p>
+      </div>
+    </div>
+
+    <div class="form-stack">
+      <div class="field">
+        <label for="about_content">About Section (HTML Supported)</label>
+        <textarea id="about_content" name="about_content" rows="5">{{ profile.about_content }}</textarea>
+      </div>
+
+      <div class="field">
+        <label for="teaching_experience">Teaching Experience</label>
+        <textarea id="teaching_experience" name="teaching_experience" rows="3">{{ profile.teaching_experience }}</textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="technical_interests">Technical Interests (comma-separated)</label>
+          <input id="technical_interests" name="technical_interests" type="text" value="{{ profile.technical_interests }}">
+        </div>
+        <div class="field">
+          <label for="skills">Skills &amp; Technologies (comma-separated)</label>
+          <input id="skills" name="skills" type="text" value="{{ profile.skills }}">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contact_email">Contact Email</label>
+        <input id="contact_email" name="contact_email" type="email" value="{{ profile.contact_email }}">
+      </div>
+    </div>
+  </section>
+</form>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Social Media Links</h2>
+      <p class="panel-subtitle">Shown on the public Contact section and footer.</p>
+    </div>
+  </div>
+
+  <form method="post" action="{{ url_for('admin_profile.add_social') }}" class="filter-bar">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="text" name="platform" placeholder="Platform (e.g. GitHub)" required>
+    <input type="url" name="url" placeholder="https://github.com/username" required style="min-width: 260px;">
+    <input type="number" name="display_order" value="{{ social_links | length + 1 }}" style="width: 90px;" title="Display order">
+    <button type="submit" class="btn btn-primary">Add Link</button>
+  </form>
+
+  {% if social_links %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>URL</th>
+          <th>Order</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for link in social_links %}
+        <tr>
+          <td>
+            <form method="post" action="{{ url_for('admin_profile.update_social', link_id=link.id) }}" id="social-edit-{{ link.id }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="text" name="platform" value="{{ link.platform }}" required>
+            </form>
+          </td>
+          <td>
+            <input form="social-edit-{{ link.id }}" type="url" name="url" value="{{ link.url }}" required>
+          </td>
+          <td style="width: 90px;">
+            <input form="social-edit-{{ link.id }}" type="number" name="display_order" value="{{ link.display_order }}">
+          </td>
+          <td style="text-align: right;">
+            <div class="btn-group" style="justify-content: flex-end;">
+              <button form="social-edit-{{ link.id }}" type="submit" class="btn btn-secondary btn-sm">Update</button>
+              <form method="post" action="{{ url_for('admin_profile.delete_social', link_id=link.id) }}" data-confirm="Delete social link '{{ link.platform }}'?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">No social links configured yet.</div>
+  {% endif %}
+</section>
+{% endblock %}

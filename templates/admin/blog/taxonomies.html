@@ -1,0 +1,117 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="two-col-grid">
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">Categories</h2>
+        <p class="panel-subtitle">Primary editorial groupings for blog posts.</p>
+      </div>
+    </div>
+
+    <form method="post" action="{{ url_for('admin_blog.create_category') }}" class="filter-bar">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="text" name="name" placeholder="Category name" required>
+      <input type="text" name="slug" placeholder="Slug (optional)" class="mono">
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    {% if categories %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Slug</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cat in categories %}
+          <tr>
+            <td>
+              <form method="post" action="{{ url_for('admin_blog.update_category', category_id=cat.id) }}" id="cat-{{ cat.id }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="text" name="name" value="{{ cat.name }}" required>
+              </form>
+            </td>
+            <td>
+              <input form="cat-{{ cat.id }}" type="text" name="slug" value="{{ cat.slug }}" class="mono" required>
+            </td>
+            <td style="text-align: right;">
+              <div class="btn-group" style="justify-content: flex-end;">
+                <button form="cat-{{ cat.id }}" type="submit" class="btn btn-secondary btn-sm">Save</button>
+                <form method="post" action="{{ url_for('admin_blog.delete_category', category_id=cat.id) }}" data-confirm="Delete category '{{ cat.name }}'?">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">No categories created yet.</div>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <h2 class="panel-title">Tags</h2>
+        <p class="panel-subtitle">Cross-cutting labels for filtering notes.</p>
+      </div>
+    </div>
+
+    <form method="post" action="{{ url_for('admin_blog.create_tag') }}" class="filter-bar">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="text" name="name" placeholder="Tag name" required>
+      <input type="text" name="slug" placeholder="Slug (optional)" class="mono">
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    {% if tags %}
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Slug</th>
+            <th style="text-align: right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tag in tags %}
+          <tr>
+            <td>
+              <form method="post" action="{{ url_for('admin_blog.update_tag', tag_id=tag.id) }}" id="tag-{{ tag.id }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="text" name="name" value="{{ tag.name }}" required>
+              </form>
+            </td>
+            <td>
+              <input form="tag-{{ tag.id }}" type="text" name="slug" value="{{ tag.slug }}" class="mono" required>
+            </td>
+            <td style="text-align: right;">
+              <div class="btn-group" style="justify-content: flex-end;">
+                <button form="tag-{{ tag.id }}" type="submit" class="btn btn-secondary btn-sm">Save</button>
+                <form method="post" action="{{ url_for('admin_blog.delete_tag', tag_id=tag.id) }}" data-confirm="Delete tag '{{ tag.name }}'?">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">No tags created yet.</div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

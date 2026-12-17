@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Overview — Analytics · dennymario.my.id</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-dark': '#171717',
+        'secondary-dark': '#292929',
+        'medium-gray': '#777777',
+        'light-gray': '#D9D9D9',
+        'border-gray': '#E5E5E5',
+        'off-white': '#F5F5F5',
+        'pure-white': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#292929',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F5F5F5',
+        'light-surface-container': '#F5F5F5',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#5E5E5E',
+        'light-outline': '#D9D9D9',
+        'light-outline-subtle': '#E5E5E5',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#171717',
+        'dark-secondary': '#292929',
+        'dark-on-secondary': '#F5F5F5',
+        'dark-surface': '#171717',
+        'dark-surface-alt': '#292929',
+        'dark-surface-container': '#292929',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#ADABAA',
+        'dark-outline': '#292929',
+        'dark-outline-subtle': '#474746',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-alt text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar (#171717) -->
+    <aside class="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0 min-h-[1024px] bg-primary-dark text-dark-on-surface border-r border-dark-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-dark-outline flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="headline-sm" class="font-display text-headline-sm text-dark-on-surface">denny.</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-muted px-1.5 py-0.5 border border-dark-outline-subtle rounded-sm">CMS</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#overview" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Overview</span>
+          </a>
+          <a href="#profile-hero" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile &amp; Hero</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-md">Projects</span>
+          </a>
+          <a href="#blog-posts" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+            <span data-design-text-token="label-md">Blog Posts</span>
+          </a>
+          <a href="#media" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-md">Media Library</span>
+          </a>
+          <div class="flex flex-col gap-gutter-xs pt-1">
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md">Analytics</span>
+            </a>
+            <div class="flex flex-col gap-gutter-xs pl-9">
+              <a href="#analytics-overview" aria-current="page" class="px-3 py-1.5 rounded bg-secondary-dark text-dark-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Traffic Overview</span>
+              </a>
+              <a href="#live-visitors" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Live Visitors</span>
+              </a>
+              <a href="#visit-history" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Visit History</span>
+              </a>
+            </div>
+          </div>
+          <a href="#categories" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-md">Categories &amp; Tags</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Site Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-dark-outline flex flex-col gap-gutter-xs">
+        <a href="#view-website" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-md">View Website</span>
+        </a>
+        <button type="button" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="min-h-16 py-gutter-sm bg-light-surface border-b border-light-outline-subtle px-page-margin lg:px-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Traffic Overview</h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Date range filter">
+          <button type="button" data-range="today" class="px-3 py-1.5 rounded bg-light-surface border border-light-outline-subtle font-label text-label-sm text-light-on-surface-muted hover:text-light-on-surface">Today</button>
+          <button type="button" data-range="7d" class="px-3 py-1.5 rounded bg-light-surface border border-light-outline-subtle font-label text-label-sm text-light-on-surface-muted hover:text-light-on-surface">Last 7 Days</button>
+          <button type="button" data-range="30d" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Last 30 Days</button>
+          <button type="button" data-range="90d" class="px-3 py-1.5 rounded bg-light-surface border border-light-outline-subtle font-label text-label-sm text-light-on-surface-muted hover:text-light-on-surface">Last 90 Days</button>
+          <button type="button" data-range="all" class="px-3 py-1.5 rounded bg-light-surface border border-light-outline-subtle font-label text-label-sm text-light-on-surface-muted hover:text-light-on-surface">All Time</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl w-full">
+        <!-- Sample Data Disclosure -->
+        <div class="bg-light-surface border border-light-outline-subtle rounded px-gutter-md py-2 flex items-center justify-between gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">SAMPLE PROTOTYPE DATA · Illustrative metrics for dennymario.my.id</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Privacy-first · No cookies</span>
+        </div>
+
+        <!-- Summary Cards (4 KPIs) -->
+        <section aria-label="Traffic Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Total Unique Visitors</span>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">4,820</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">+12.4%</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">vs. previous 30d</span>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Total Page Views</span>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">14,390</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">+8.1%</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">2.98 pages / visit</span>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Visitors Today</span>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">184</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">+5.7%</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">vs. yesterday</span>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Live Visitors</span>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">7</span>
+              <span data-design-text-token="mono-sm" class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                Active
+              </span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Last 5 minutes</span>
+          </article>
+        </section>
+
+        <!-- Visitor Traffic Line Chart -->
+        <section class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Visitor Traffic</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted text-balance">Daily unique visitors across public portfolio and notes.</p>
+            </div>
+            <span id="chart-period-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Nov 16 – Dec 15, 2026</span>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 800 220" class="w-full min-w-[540px] h-56" role="img" aria-label="Visitor traffic line chart">
+              <line x1="40" y1="30" x2="780" y2="30" stroke="#E5E5E5" stroke-width="1"></line>
+              <line x1="40" y1="80" x2="780" y2="80" stroke="#E5E5E5" stroke-width="1"></line>
+              <line x1="40" y1="130" x2="780" y2="130" stroke="#E5E5E5" stroke-width="1"></line>
+              <line x1="40" y1="180" x2="780" y2="180" stroke="#D9D9D9" stroke-width="1"></line>
+
+              <text x="6" y="34" fill="#777777" font-family="JetBrains Mono, monospace" font-size="11">300</text>
+              <text x="6" y="84" fill="#777777" font-family="JetBrains Mono, monospace" font-size="11">200</text>
+              <text x="6" y="134" fill="#777777" font-family="JetBrains Mono, monospace" font-size="11">100</text>
+              <text x="18" y="184" fill="#777777" font-family="JetBrains Mono, monospace" font-size="11">0</text>
+
+              <polyline fill="none" stroke="#171717" stroke-width="2" points="40,142 92,126 144,134 196,105 248,112 300,88 352,96 404,74 456,82 508,65 560,92 612,58 664,71 716,49 780,54"></polyline>
+
+              <text x="40" y="204" fill="#777777" font-family="JetBrains Mono, monospace" font-size="11">Nov 16</text>
+              <text x="280" y="204" fill="#777777" font-family="JetBrains Mono, monospace" font-size="11">Nov 26</text>
+              <text x="520" y="204" fill="#777777" font-family="JetBrains Mono, monospace" font-size="11">Dec 06</text>
+              <text x="738" y="204" fill="#777777" font-family="JetBrains Mono, monospace" font-size="11">Dec 15</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Secondary Analytics Grid -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+          <!-- Most Visited Pages -->
+          <div class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pb-gutter-sm border-b border-light-outline-subtle">Most Visited Pages</h2>
+            <div class="divide-y divide-light-outline-subtle">
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">/</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">5,412 views</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">/notes/resilient-esp32-telemetry</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2,940 views</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">/works/harco</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2,185 views</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">/about</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">1,640 views</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Traffic Sources / Referrers -->
+          <div class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pb-gutter-sm border-b border-light-outline-subtle">Traffic Sources &amp; Referrers</h2>
+            <div class="divide-y divide-light-outline-subtle">
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Direct / Bookmarks</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">41%</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">GitHub</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">27%</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Google Search</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">21%</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">LinkedIn</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">11%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Device Breakdown & Session Metrics -->
+          <div class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pb-gutter-sm border-b border-light-outline-subtle">Devices &amp; Engagement</h2>
+            <div class="grid grid-cols-3 gap-gutter-md pb-gutter-md border-b border-light-outline-subtle">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Desktop</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">64%</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Mobile</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">31%</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Tablet</span>
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">5%</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">Avg. Session Duration</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">03m 42s</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted">New vs. Returning</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">68% / 32%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Geographic Overview (Country-level only) -->
+          <div class="bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pb-gutter-sm border-b border-light-outline-subtle">Geographic Overview (Country)</h2>
+            <div class="divide-y divide-light-outline-subtle">
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Indonesia</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2,140 (44%)</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Singapore</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">790 (16%)</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">United States</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">645 (13%)</span>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Germany</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">310 (6%)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const rangeBtns = document.querySelectorAll('[data-range]');
+    const periodLabel = document.getElementById('chart-period-label');
+    const labels = {
+      today: 'Dec 15, 2026 (24h)',
+      '7d': 'Dec 09 – Dec 15, 2026',
+      '30d': 'Nov 16 – Dec 15, 2026',
+      '90d': 'Sep 17 – Dec 15, 2026',
+      all: 'Jan 2024 – Dec 2026'
+    };
+    rangeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        rangeBtns.forEach((b) => {
+          b.className = 'px-3 py-1.5 rounded bg-light-surface border border-light-outline-subtle font-label text-label-sm text-light-on-surface-muted hover:text-light-on-surface';
+        });
+        btn.className = 'px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm';
+        periodLabel.textContent = labels[btn.getAttribute('data-range')];
+      });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,31 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Hero &amp; Identity Preview</h2>
+      <p class="panel-subtitle">Preview only — changes are not saved until you click Save Changes on the Profile &amp; Hero page.</p>
+    </div>
+    <a href="{{ url_for('admin_profile.index') }}" class="btn btn-secondary">Back to Editor</a>
+  </div>
+
+  <div style="background: #171717; color: #FFFFFF; padding: 40px; border-radius: 4px; margin-bottom: 24px;">
+    <div class="mono" style="font-size: 12px; color: #ADABAA; text-transform: uppercase; margin-bottom: 12px;">
+      {{ preview.location }} · {{ preview.availability_text }}
+    </div>
+    <h2 style="font-family: var(--font-display); font-size: 38px; margin-bottom: 10px;">{{ preview.full_name }}</h2>
+    <p style="font-size: 20px; margin-bottom: 12px;">{{ preview.professional_title }}</p>
+    <p style="color: #ADABAA; max-width: 60ch; margin-bottom: 12px;">{{ preview.short_bio }}</p>
+    {% if preview.hero_description %}
+    <p style="color: #ADABAA; max-width: 60ch; margin-bottom: 20px; font-size: 14px;">{{ preview.hero_description }}</p>
+    {% endif %}
+    <span class="btn" style="background: #FFFFFF; color: #171717;">{{ preview.hero_cta_text }}</span>
+  </div>
+
+  <div>
+    <h3 class="panel-title" style="margin-bottom: 10px;">About Section Preview</h3>
+    <div style="color: var(--muted-light);">{{ preview.about_content | safe }}</div>
+  </div>
+</div>
+{% endblock %}

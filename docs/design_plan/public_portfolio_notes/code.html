@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes — Denny Mario</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-dark': '#171717',
+        'secondary-dark': '#292929',
+        'medium-gray': '#777777',
+        'light-gray': '#D9D9D9',
+        'border-gray': '#E5E5E5',
+        'off-white': '#F5F5F5',
+        'pure-white': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#292929',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F5F5F5',
+        'light-surface-container': '#F5F5F5',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#5E5E5E',
+        'light-outline': '#D9D9D9',
+        'light-outline-subtle': '#E5E5E5',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#171717',
+        'dark-secondary': '#292929',
+        'dark-on-secondary': '#F5F5F5',
+        'dark-surface': '#171717',
+        'dark-surface-alt': '#292929',
+        'dark-surface-container': '#292929',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#ADABAA',
+        'dark-outline': '#292929',
+        'dark-outline-subtle': '#474746',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Public Navigation Shell (Exact parity with Home) -->
+    <header class="bg-dark-surface border-b border-dark-outline">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#home" class="font-display text-headline-sm text-dark-on-surface tracking-tight">
+          <span data-design-text-token="headline-sm">denny.</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#home" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+          <a href="#works" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Works</span>
+          </a>
+          <a href="#about" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">About</span>
+          </a>
+          <a href="#notes" aria-current="page" class="font-label text-label-md text-dark-on-surface border-b border-dark-primary pb-1">
+            <span data-design-text-token="label-md">Notes</span>
+          </a>
+          <a href="#contact" class="font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Contact</span>
+          </a>
+        </nav>
+
+        <button type="button" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 border border-dark-outline rounded text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Listing View -->
+      <section id="notes-listing-view" class="py-section-sm md:py-section-lg bg-light-surface">
+        <div class="max-w-4xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <header class="pb-gutter-lg border-b border-light-outline-subtle flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Notes &amp; Essays</span>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+              Writing on software, hardware &amp; teaching.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted max-w-prose">
+              Field notes from building ISP infrastructure, prototyping low-power sensors, and teaching engineering.
+            </p>
+          </header>
+
+          <!-- Editorial Article List -->
+          <div class="flex flex-col divide-y divide-light-outline-subtle">
+            <!-- Article 1 (with cover) -->
+            <article class="py-gutter-xl first:pt-0 grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+              <div class="md:col-span-8 flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-muted">
+                  <span data-design-text-token="mono-sm" class="tabular-nums">2026-12-12</span>
+                  <span aria-hidden="true">·</span>
+                  <span data-design-text-token="mono-sm">EMBEDDED SYSTEMS</span>
+                  <span aria-hidden="true">·</span>
+                  <span data-design-text-token="mono-sm">6 MIN READ</span>
+                </div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+                  <button type="button" data-open-article class="text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    Designing Resilient Telemetry for ESP32 Nodes
+                  </button>
+                </h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty">
+                  How local ring buffers, exponential MQTT backoff, and capacitive sensing keep remote plant monitors reliable over flaky Wi-Fi.
+                </p>
+              </div>
+              <div class="md:col-span-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqcXvEg_Tun41-I8A1AxPxOapkhCacO7dMj5h1nk4q162Ky3H2k8mRJUDoz0sJmLquwm7-bugPATfbvnhxap04ZVhuls9YNQajB_0xJ8ijYJB7irU8p-fLls-WbNTT_NlFV6oFzDsbNkW14khNS-sDpOZCdJud4rlhtfw0sRy1xr15yMhORNK2tRe4fKtW0QKZBea10q4fqDcRsFoLygqFh8F_ZiNK3ihQA4AQj_PEBD6InAzWbc5gxQ" alt="Smart Pot ESP32 telemetry prototype" class="w-full aspect-video object-cover rounded border border-light-outline-subtle">
+              </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article class="py-gutter-xl flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-muted">
+                <span data-design-text-token="mono-sm" class="tabular-nums">2026-11-18</span>
+                <span aria-hidden="true">·</span>
+                <span data-design-text-token="mono-sm">ARCHITECTURE</span>
+                <span aria-hidden="true">·</span>
+                <span data-design-text-token="mono-sm">8 MIN READ</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+                <button type="button" data-open-article class="text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  Billing State Machines for Regional ISPs
+                </button>
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty max-w-prose">
+                Lessons from building Harco: why idempotent invoice transitions and explicit grace-period states matter more than clever abstractions.
+              </p>
+            </article>
+
+            <!-- Article 3 -->
+            <article class="py-gutter-xl flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-muted">
+                <span data-design-text-token="mono-sm" class="tabular-nums">2026-10-04</span>
+                <span aria-hidden="true">·</span>
+                <span data-design-text-token="mono-sm">EDUCATION</span>
+                <span aria-hidden="true">·</span>
+                <span data-design-text-token="mono-sm">5 MIN READ</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">
+                <button type="button" data-open-article class="text-left hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  Teaching Systems Thinking Through Microcontrollers
+                </button>
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-muted text-pretty max-w-prose">
+                Why giving students a $4 microcontroller and a breadboard teaches memory, timing, and debugging faster than abstract slides.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Article Detail View (Toggleable for inspection) -->
+      <article id="article-detail-view" hidden class="py-section-sm md:py-section-lg bg-light-surface">
+        <div class="max-w-3xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div>
+            <button id="back-to-notes" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-muted hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Back to Notes</span>
+            </button>
+          </div>
+
+          <header class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-light-outline-subtle">
+            <div class="flex flex-wrap items-center gap-gutter-sm font-mono text-mono-sm text-light-on-surface-muted">
+              <span data-design-text-token="mono-sm" class="tabular-nums">2026-12-12</span>
+              <span aria-hidden="true">·</span>
+              <span data-design-text-token="mono-sm">EMBEDDED SYSTEMS</span>
+              <span aria-hidden="true">·</span>
+              <span data-design-text-token="mono-sm">6 MIN READ</span>
+            </div>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+              Designing Resilient Telemetry for ESP32 Nodes
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-muted text-pretty">
+              How local ring buffers, exponential MQTT backoff, and capacitive sensing keep remote plant monitors reliable over flaky Wi-Fi.
+            </p>
+          </header>
+
+          <figure class="border border-light-outline-subtle rounded overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCqcXvEg_Tun41-I8A1AxPxOapkhCacO7dMj5h1nk4q162Ky3H2k8mRJUDoz0sJmLquwm7-bugPATfbvnhxap04ZVhuls9YNQajB_0xJ8ijYJB7irU8p-fLls-WbNTT_NlFV6oFzDsbNkW14khNS-sDpOZCdJud4rlhtfw0sRy1xr15yMhORNK2tRe4fKtW0QKZBea10q4fqDcRsFoLygqFh8F_ZiNK3ihQA4AQj_PEBD6InAzWbc5gxQ" alt="Smart Pot ESP32 telemetry prototype" class="w-full aspect-video object-cover">
+          </figure>
+
+          <div class="flex flex-col gap-gutter-lg max-w-prose">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+              Most hobby IoT tutorials assume an always-online Wi-Fi router and an infinitely patient MQTT broker. In real homes and greenhouses, routers reboot at 3 AM, RSSI drops when doors close, and batteries brown out if a radio retries too aggressively.
+            </p>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface pt-gutter-sm">
+              1. Buffer locally before transmitting
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Instead of publishing every sensor reading immediately, Smart Pot writes timestamped readings into a fixed 64-slot ring buffer in RTC memory. When the Wi-Fi radio wakes every 15 minutes, it flushes only what has not been acknowledged.
+            </p>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface pt-gutter-sm">
+              2. Bound retry energy
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              A single failed connection attempt is capped at 4 seconds. If the broker is unreachable, the node goes back to deep sleep immediately rather than draining the LiFePO4 cell waiting for DHCP.
+            </p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Minimal Footer (Exact parity with Home) -->
+    <footer class="bg-dark-surface text-dark-on-surface border-t border-dark-outline py-gutter-xl">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-muted">© 2026 Denny Mario · dennymario.my.id</span>
+        <div class="flex items-center gap-gutter-lg font-mono text-mono-sm text-dark-on-surface-muted">
+          <a href="mailto:hello@dennymario.my.id" class="hover:text-dark-on-surface">Email</a>
+          <a href="https://github.com/dennymario" target="_blank" rel="noreferrer" class="hover:text-dark-on-surface">GitHub</a>
+          <a href="https://linkedin.com/in/dennymario" target="_blank" rel="noreferrer" class="hover:text-dark-on-surface">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const listing = document.getElementById('notes-listing-view');
+    const detail = document.getElementById('article-detail-view');
+    const backBtn = document.getElementById('back-to-notes');
+    document.querySelectorAll('[data-open-article]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        listing.setAttribute('hidden', '');
+        detail.removeAttribute('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        detail.setAttribute('hidden', '');
+        listing.removeAttribute('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  </script>
+
+
+</body></html>

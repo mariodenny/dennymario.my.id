@@ -1,0 +1,112 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Portfolio Projects</h2>
+      <p class="panel-subtitle">Manage, reorder, feature, and publish selected engineering works.</p>
+    </div>
+    <a href="{{ url_for('admin_projects.create') }}" class="btn btn-primary">New Project</a>
+  </div>
+
+  <form method="get" action="{{ url_for('admin_projects.index') }}" class="filter-bar">
+    <input type="search" name="q" value="{{ search }}" placeholder="Search title, slug, tech...">
+    <select name="status">
+      <option value="all" {% if status == 'all' %}selected{% endif %}>All Status</option>
+      <option value="published" {% if status == 'published' %}selected{% endif %}>Published</option>
+      <option value="draft" {% if status == 'draft' %}selected{% endif %}>Unpublished / Draft</option>
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+    {% if search or status != 'all' %}
+    <a href="{{ url_for('admin_projects.index') }}" class="btn btn-secondary">Reset</a>
+    {% endif %}
+  </form>
+
+  {% if projects %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Project</th>
+          <th>Year</th>
+          <th>Status</th>
+          <th>Featured</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for project in projects %}
+        <tr>
+          <td style="width: 100px;">
+            <div class="btn-group">
+              <form method="post" action="{{ url_for('admin_projects.reorder', project_id=project.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="direction" value="up">
+                <button type="submit" class="btn btn-secondary btn-sm" title="Move up">↑</button>
+              </form>
+              <form method="post" action="{{ url_for('admin_projects.reorder', project_id=project.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="direction" value="down">
+                <button type="submit" class="btn btn-secondary btn-sm" title="Move down">↓</button>
+              </form>
+            </div>
+          </td>
+          <td>
+            <strong>{{ project.title }}</strong>
+            <div class="mono" style="font-size: 12px; color: var(--muted-light);">/projects/{{ project.slug }}</div>
+          </td>
+          <td class="mono">{{ project.project_year or '—' }}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin_projects.toggle_publish', project_id=project.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="badge {% if project.is_published %}badge-published{% else %}badge-draft{% endif %}" style="cursor: pointer;">
+                {{ 'Published' if project.is_published else 'Draft' }}
+              </button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="{{ url_for('admin_projects.toggle_featured', project_id=project.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="badge" style="cursor: pointer;">
+                {{ 'Featured ★' if project.is_featured else 'Standard' }}
+              </button>
+            </form>
+          </td>
+          <td style="text-align: right;">
+            <div class="btn-group" style="justify-content: flex-end;">
+              {% if project.is_published %}
+              <a href="{{ url_for('public.project_detail', slug=project.slug) }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View</a>
+              {% endif %}
+              <a href="{{ url_for('admin_projects.edit', project_id=project.id) }}" class="btn btn-secondary btn-sm">Edit</a>
+              <form method="post" action="{{ url_for('admin_projects.delete', project_id=project.id) }}" data-confirm="Delete project '{{ project.title }}'?">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if pagination.pages > 1 %}
+  <div class="pagination">
+    <span>Page {{ pagination.page }} of {{ pagination.pages }} ({{ pagination.total }} projects)</span>
+    <div class="btn-group">
+      {% if pagination.has_prev %}
+      <a href="{{ url_for('admin_projects.index', page=pagination.prev_num, q=search, status=status) }}" class="btn btn-secondary btn-sm">Previous</a>
+      {% endif %}
+      {% if pagination.has_next %}
+      <a href="{{ url_for('admin_projects.index', page=pagination.next_num, q=search, status=status) }}" class="btn btn-secondary btn-sm">Next</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="empty-state">No projects found. Click <strong>New Project</strong> to add your first work.</div>
+  {% endif %}
+</section>
+{% endblock %}

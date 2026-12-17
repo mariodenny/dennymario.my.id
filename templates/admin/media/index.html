@@ -1,0 +1,96 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Upload Image</h2>
+      <p class="panel-subtitle">Allowed formats: JPG, JPEG, PNG, WEBP. Stored on local filesystem under static/uploads/.</p>
+    </div>
+  </div>
+
+  <form method="post" action="{{ url_for('admin_media.upload') }}" enctype="multipart/form-data" class="filter-bar">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="folder" required>
+      <option value="blog" {% if folder == 'blog' %}selected{% endif %}>Folder: blog</option>
+      <option value="projects" {% if folder == 'projects' %}selected{% endif %}>Folder: projects</option>
+      <option value="profile" {% if folder == 'profile' %}selected{% endif %}>Folder: profile</option>
+    </select>
+    <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp" required style="max-width: 260px;">
+    <input type="text" name="alt_text" placeholder="Alt text (optional)" style="min-width: 220px;">
+    <button type="submit" class="btn btn-primary">Upload Image</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2 class="panel-title">Media Library</h2>
+      <p class="panel-subtitle">{{ pagination.total }} image asset(s) indexed.</p>
+    </div>
+  </div>
+
+  <form method="get" action="{{ url_for('admin_media.index') }}" class="filter-bar">
+    <input type="search" name="q" value="{{ search }}" placeholder="Search filename or alt text...">
+    <select name="folder">
+      <option value="" {% if not folder %}selected{% endif %}>All Folders</option>
+      <option value="profile" {% if folder == 'profile' %}selected{% endif %}>profile</option>
+      <option value="projects" {% if folder == 'projects' %}selected{% endif %}>projects</option>
+      <option value="blog" {% if folder == 'blog' %}selected{% endif %}>blog</option>
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+    {% if search or folder %}
+    <a href="{{ url_for('admin_media.index') }}" class="btn btn-secondary">Reset</a>
+    {% endif %}
+  </form>
+
+  {% if assets %}
+  <div class="media-grid">
+    {% for asset in assets %}
+    {% set asset_url = url_for('static', filename=asset.relative_path) %}
+    <article class="media-card">
+      <a href="{{ asset_url }}" target="_blank" rel="noopener" class="media-thumb">
+        <img src="{{ asset_url }}" alt="{{ asset.alt_text or asset.filename }}">
+      </a>
+      <div class="media-body">
+        <div class="media-filename">{{ asset.filename }}</div>
+        <div class="media-meta">
+          {{ asset.folder }} · {{ asset.width }}×{{ asset.height }} · {{ asset.file_size | file_size }}
+        </div>
+
+        <form method="post" action="{{ url_for('admin_media.update_alt', asset_id=asset.id) }}" class="form-stack" style="gap: 6px;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="text" name="alt_text" value="{{ asset.alt_text }}" placeholder="Alt text..." style="font-size: 12.5px; padding: 6px 8px;">
+          <div class="btn-group">
+            <button type="submit" class="btn btn-secondary btn-sm">Save Alt</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-text="{{ asset_url }}">Copy URL</button>
+          </div>
+        </form>
+
+        <form method="post" action="{{ url_for('admin_media.delete', asset_id=asset.id) }}" data-confirm="Delete '{{ asset.filename }}' permanently? Any linked cover or profile reference will be cleared.">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-danger btn-sm" style="width: 100%;">Delete</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% if pagination.pages > 1 %}
+  <div class="pagination">
+    <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+    <div class="btn-group">
+      {% if pagination.has_prev %}
+      <a href="{{ url_for('admin_media.index', page=pagination.prev_num, q=search, folder=folder) }}" class="btn btn-secondary btn-sm">Previous</a>
+      {% endif %}
+      {% if pagination.has_next %}
+      <a href="{{ url_for('admin_media.index', page=pagination.next_num, q=search, folder=folder) }}" class="btn btn-secondary btn-sm">Next</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="empty-state">No uploaded images match your filter.</div>
+  {% endif %}
+</section>
+{% endblock %}

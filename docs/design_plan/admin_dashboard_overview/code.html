@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Admin CMS · dennymario.my.id</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-dark': '#171717',
+        'secondary-dark': '#292929',
+        'medium-gray': '#777777',
+        'light-gray': '#D9D9D9',
+        'border-gray': '#E5E5E5',
+        'off-white': '#F5F5F5',
+        'pure-white': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#292929',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-alt': '#F5F5F5',
+        'light-surface-container': '#F5F5F5',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#5E5E5E',
+        'light-outline': '#D9D9D9',
+        'light-outline-subtle': '#E5E5E5',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#171717',
+        'dark-secondary': '#292929',
+        'dark-on-secondary': '#F5F5F5',
+        'dark-surface': '#171717',
+        'dark-surface-alt': '#292929',
+        'dark-surface-container': '#292929',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#ADABAA',
+        'dark-outline': '#292929',
+        'dark-outline-subtle': '#474746',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-alt text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar (#171717) -->
+    <aside id="admin-sidebar" class="hidden lg:flex lg:w-60 lg:flex-col lg:shrink-0 min-h-[1024px] bg-primary-dark text-dark-on-surface border-r border-dark-outline justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-dark-outline flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="headline-sm" class="font-display text-headline-sm text-dark-on-surface">denny.</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-muted px-1.5 py-0.5 border border-dark-outline-subtle rounded-sm">CMS</span>
+          </div>
+        </div>
+
+        <nav aria-label="Admin Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="#overview" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-secondary-dark text-dark-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Overview</span>
+          </a>
+          <a href="#profile-hero" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md">Profile &amp; Hero</span>
+          </a>
+          <a href="#projects" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-md">Projects</span>
+          </a>
+          <a href="#blog-posts" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">article</span>
+            <span data-design-text-token="label-md">Blog Posts</span>
+          </a>
+          <a href="#media" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_library</span>
+            <span data-design-text-token="label-md">Media Library</span>
+          </a>
+          <div class="flex flex-col gap-gutter-xs pt-1">
+            <a href="#analytics" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+              <span data-design-text-token="label-md">Analytics</span>
+            </a>
+            <div class="flex flex-col gap-gutter-xs pl-9">
+              <a href="#analytics-overview" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Traffic Overview</span>
+              </a>
+              <a href="#live-visitors" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Live Visitors</span>
+              </a>
+              <a href="#visit-history" class="px-3 py-1.5 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-sm">
+                <span data-design-text-token="label-sm">Visit History</span>
+              </a>
+            </div>
+          </div>
+          <a href="#categories" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-md">Categories &amp; Tags</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-md">Site Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-dark-outline flex flex-col gap-gutter-xs">
+        <a href="#view-website" class="flex items-center justify-between px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span data-design-text-token="label-md">View Website</span>
+          </span>
+        </a>
+        <button type="button" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-muted hover:text-dark-on-surface hover:bg-secondary-dark transition-colors duration-state-change font-label text-label-md text-left">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 bg-light-surface border-b border-light-outline-subtle px-page-margin lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button id="admin-drawer-toggle" type="button" aria-label="Open admin navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-light-outline-subtle rounded text-light-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Overview</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-muted">dennymario.my.id</span>
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-light-outline-subtle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDb-aQkX45bDLGo4G8I3wL75HodaO20y85mHpngnJYz-G1ye7-EOhaTptdErCxWVJaJECSPbBzXm6-0fZmZCRMN6QWNR5WM5Gi1wkhhdT2GyHoXV9nQ0YhtIB1SBnUYU2ys4x77r-q6SxC3wKCNRjh7mwMYzu0xNkA3l5tt_ljFS0hNcCCEuEi6QPEuFg14CtjH7hORWDBOnNgsYiCiZug2LtJ8u9nc-QknOgXjywrfyI5lyVisiBFY" alt="Denny Mario avatar" class="w-8 h-8 rounded-full object-cover border border-light-outline-subtle">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Denny Mario</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Admin Drawer -->
+      <div id="admin-mobile-drawer" hidden class="lg:hidden bg-primary-dark text-dark-on-surface p-gutter-md border-b border-dark-outline flex flex-col gap-gutter-xs">
+        <a href="#overview" class="px-3 py-2 rounded bg-secondary-dark font-label text-label-md text-dark-on-surface">Overview</a>
+        <a href="#profile-hero" class="px-3 py-2 rounded font-label text-label-md text-dark-on-surface-muted">Profile &amp; Hero</a>
+        <a href="#projects" class="px-3 py-2 rounded font-label text-label-md text-dark-on-surface-muted">Projects</a>
+        <a href="#blog-posts" class="px-3 py-2 rounded font-label text-label-md text-dark-on-surface-muted">Blog Posts</a>
+        <a href="#media" class="px-3 py-2 rounded font-label text-label-md text-dark-on-surface-muted">Media Library</a>
+        <a href="#settings" class="px-3 py-2 rounded font-label text-label-md text-dark-on-surface-muted">Site Settings</a>
+      </div>
+
+      <main class="flex-1 p-page-margin lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl w-full">
+        <!-- Quick Actions Row -->
+        <section aria-labelledby="quick-actions-heading" class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 id="quick-actions-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Content Workspace</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-muted">Manage portfolio works, notes, and homepage identity.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 bg-light-primary text-light-on-primary rounded font-label text-label-md transition-colors duration-state-change hover:bg-light-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md">New Project</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 bg-light-surface text-light-on-surface border border-light-outline-subtle rounded font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-alt">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-md">New Blog Post</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 bg-light-surface text-light-on-surface border border-light-outline-subtle rounded font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-alt">
+              <span data-design-text-token="label-md">Edit Homepage</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Metrics Grid (No charts, clean editorial KPIs) -->
+        <section aria-label="Content Summary" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Published Projects</h3>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-muted" aria-hidden="true">folder_open</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums">8</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">3 featured</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Total Blog Posts</h3>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-muted" aria-hidden="true">article</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums">24</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">21 published</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-subtle rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted">Draft Posts</h3>
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-muted" aria-hidden="true">draft</span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface tabular-nums">3</p>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">In progress</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent Content Updates Table -->
+        <section aria-labelledby="recent-updates-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 id="recent-updates-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Recent Content Updates</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Last 5 edits</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto bg-light-surface border border-light-outline-subtle rounded">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-subtle bg-light-surface-alt">
+                  <th scope="col" class="px-gutter-md py-3">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Content</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Type</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Status</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-3 text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted uppercase tracking-wider">Updated</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-subtle">
+                <tr class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Harco — ISP Management Platform</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Project</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-mono text-mono-sm">Published</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-12-15</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Designing Resilient Telemetry for ESP32 Nodes</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Note</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-mono text-mono-sm">Published</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-12-12</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Teaching Systems Thinking Through Microcontrollers</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Note</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-mono text-mono-sm">Draft</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-12-10</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Homepage Hero &amp; Availability Copy</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Profile</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-mono text-mono-sm">Live</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-12-08</span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-alt transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-medium">Smart Pot — IoT Automated Plant Monitoring</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted">Project</span>
+                  </td>
+                  <td class="px-gutter-md py-3">
+                    <span data-design-text-token="mono-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-mono text-mono-sm">Published</span>
+                  </td>
+                  <td class="px-gutter-md py-3 text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">2026-11-29</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const drawerBtn = document.getElementById('admin-drawer-toggle');
+    const mobileDrawer = document.getElementById('admin-mobile-drawer');
+    if (drawerBtn && mobileDrawer) {
+      drawerBtn.addEventListener('click', () => {
+        if (mobileDrawer.hasAttribute('hidden')) {
+          mobileDrawer.removeAttribute('hidden');
+        } else {
+          mobileDrawer.setAttribute('hidden', '');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
